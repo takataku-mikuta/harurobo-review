@@ -1,0 +1,77 @@
+/* 春ロボ2027 機体レビュー 共通の見た目。直すときは AGENTS.md の「見た目」を先に読む */
+:root{
+  --bg:#f6f6f4; --card:#ffffff; --ink:#1d1d1f; --sub:#5a5a5e; --line:#d0d0cc;
+  --accent:#1f4e8c; --head:#ececea;
+  --ok-bg:#e8f3ea; --ok-line:#2f6b3a;
+  --q-bg:#e7eef9; --q-line:#1f4e8c;
+  --warn-bg:#fff4d6; --warn-line:#8a6000;
+  --bad-bg:#fbe7e7; --bad-line:#9a2b2b;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16171a; --card:#1f2024; --ink:#e8e8ea; --sub:#a8a8ae; --line:#3a3b40;
+    --accent:#8fb6ff; --head:#2a2b30;
+    --ok-bg:#1c2c20; --ok-line:#7fcf8e;
+    --q-bg:#1c2536; --q-line:#8fb6ff;
+    --warn-bg:#33290f; --warn-line:#e7bf55;
+    --bad-bg:#3a1d1d; --bad-line:#ef8f8f;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Yu Gothic UI","Hiragino Sans","Noto Sans JP",sans-serif;max-width:960px;margin:0 auto;padding:16px;line-height:1.8;background:var(--bg);color:var(--ink)}
+a{color:var(--accent)}
+h1{font-size:1.5em;line-height:1.4;margin:.4em 0}
+h2{font-size:1.2em;border-left:6px solid var(--ink);padding-left:10px;margin:2em 0 .6em}
+h3{font-size:1.05em;margin:1.2em 0 .3em}
+p{margin:.5em 0}
+section,.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
+figure{margin:10px 0}
+figcaption{font-size:.9em;color:var(--sub)}
+.crumb{font-size:.92em;margin:0 0 4px}
+.lead{font-size:1.05em}
+.src{font-size:.85em;color:var(--sub)}
+.updated{font-size:.85em;color:var(--sub)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95em}
+th,td{border:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+th{background:var(--head)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.card h3{margin-top:0}
+.card .go{display:inline-block;margin-top:4px;font-weight:bold}
+ol li,ul li{margin:4px 0}
+
+/* 札：色だけで分けない。必ず文字が先頭に出る（本人は色弱） */
+.tag{display:inline-block;font-size:.8em;font-weight:bold;border:1.5px solid currentColor;border-radius:4px;padding:0 6px;margin-right:4px;white-space:nowrap}
+.tag.ok{color:var(--ok-line)}      /* 済・決定 */
+.tag.q{color:var(--q-line)}        /* 相談したい */
+.tag.warn{color:var(--warn-line)}  /* 未確認 */
+.tag.bad{color:var(--bad-line)}    /* 怪しい・食い違い */
+.tag.todo{color:var(--sub)}        /* 準備中 */
+
+/* 囲み。先頭の言葉は CSS が付けるので本文に書かない */
+.note{border-radius:6px;padding:8px 12px;margin:10px 0;border:2px solid}
+.note::before{font-weight:bold;margin-right:.4em}
+.note.ok{background:var(--ok-bg);border-color:var(--ok-line);border-style:solid}
+.note.ok::before{content:"［決定］"}
+.note.q{background:var(--q-bg);border-color:var(--q-line);border-style:solid}
+.note.q::before{content:"［先輩に相談］"}
+.note.warn{background:var(--warn-bg);border-color:var(--warn-line);border-style:dashed}
+.note.warn::before{content:"［未確認］"}
+.note.bad{background:var(--bad-bg);border-color:var(--bad-line);border-style:double;border-width:4px}
+.note.bad::before{content:"［怪しい］"}
+
+/* 怪しい点の1件：心配・いまの考え・聞きたいこと の3段 */
+.risk{background:var(--card);border:1px solid var(--line);border-left:6px double var(--bad-line);border-radius:6px;padding:10px 14px;margin:12px 0}
+.risk h3{margin-top:0}
+.risk dl{margin:0;display:grid;grid-template-columns:7.5em 1fr;gap:4px 10px}
+.risk dt{font-weight:bold;color:var(--sub)}
+.risk dd{margin:0}
+@media (max-width:600px){
+  body{padding:12px 16px}
+  .risk dl{grid-template-columns:1fr}
+  .risk dd{margin-bottom:6px}
+  table{font-size:.85em}
+}

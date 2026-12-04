@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>水平の移動（横スライド）</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<p class="crumb"><a href="../index.html">機体全体</a> ＞ <a href="index.html">アーム</a> ＞ 水平の移動（横スライド）</p>
+<h1>水平の移動（横スライド）</h1>
+<p class="updated">最終更新 2026-12-05　対象の版 out61k</p>
+<p class="lead">横の角管が前へ0〜138mm出ます。駆動は上下と同じ組みを横に寝かせたものです。</p>
+
+<h2>先輩に聞きたいこと</h2>
+<div class="note q">横スライド（前へ0〜138mm）は、車体で寄せれば要らなくなる可能性があり、やめると約1.2kg軽くなりモーターが1つ減ります。横の動きは無くして、車体の位置合わせで済ませるほうがよいでしょうか。</div><div class="note q">横の動きはレール（C-MLG9）のブロック2個の間隔が61.1mmで、いちばん前に出した時の重心はブロックの真ん中から約312mm前です。てこの比は約7.6倍です。この間隔で足りるでしょうか。</div>
+<div class="note warn">このページの数字のうち、out61k の検査結果と 12/4 の本人決定は原文を開いて確かめました（済）。ほかの数字は 11/22 に作った説明ページからの写しで、原文の照合はこれからです（未確認）。図は古い版 out61i などのもので、図ごとに版を書きました。</div>
+<div class="note ok">本人決定 11/19：横の動きは「一旦作っておく、要らなくなったら外す」で残してあります。Codex の突き当て6組は採りません（12/4 本人決定）。電圧は部室で見てから決めます。出典：作業台/仕事/春ロボ/README.md、00_アームの今の正.md の写し。</div>
+<div class="note ok">out61k の start 姿勢で、横の重なりは歯のかみ合いの既知2件（ピニオン×ラック、ピニオン×ミニ歯車）のみ。74番の横用ピニオンの囲いは out61k に組み込み済みです。<span class="src">（出典：out61k/報告.md、check61_start.json を開いて確認）</span></div>
+<h2>仕組み</h2><section>
+<p>横の角管（20角）が前へ0〜138mm出ます。上下の台・傾き・ロール・ハンドがまとめて動きます。駆動は上下と同じ組み（385＋IG-32→ピニオン→ラック）を横に寝かせたものです。先輩の機体に横のラックピニオンがあるわけではなく、先輩の上下の組みを同じまま横に置きました。<span class="src">（R/46_先輩ラックピニオン調査/README.md の写し）</span></p>
+<figure><img src="../img/arm/B_side48_dy0_side.png" alt="横の駆動"><figcaption>横の駆動（48番、古い形）を -x 側から：ラック180、ピニオン、板の下に吊ったIG-32・エンコーダー・モーター。</figcaption></figure>
+<div class="tablewrap"><table>
+<tr><th>項目</th><th>内容</th><th>状態・出典</th></tr>
+<tr><td>動く範囲</td><td>0〜138mm</td><td><span class="tag warn">未確認</span> <span class="src">00_アームの今の正.md 42行</span></td></tr>
+<tr><td>駆動</td><td>RS-385＋IG-32 → ピニオン z30 m2 → KHK DR2 を180mmに切ったラック。エンコーダーの小歯車はピニオンの後ろ。モーターは板の下に吊る</td><td><span class="tag warn">未確認</span> <span class="src">48・60・64 README</span></td></tr>
+<tr><td>案内</td><td>C-MLG9：レール235mm×1、ブロック×2（間隔61.1mm）</td><td><span class="tag warn">未確認</span> <span class="src">60 README</span></td></tr>
+<tr><td>端の止め</td><td>前進端（dy=139.5でゴム）、戻り端、Vスイッチ、がた止めローラー</td><td><span class="tag warn">未確認</span> <span class="src">64 README</span></td></tr>
+<tr><td>管の先と台車</td><td>アルミt5の平板3枚のコの字で、管をM3x30×2で貫き、台車の板へM3x10×4（11/18に本人が案Aを選んだ）</td><td><span class="tag warn">未確認</span> <span class="src">60 README 連結補強</span></td></tr>
+<tr><td>検査（out61k start）</td><td>重なりは横の既知2件、相手無しねじ0、二重0</td><td><span class="tag ok">済</span> <span class="src">out61k/check61_start.json</span></td></tr>
+</table></div>
+<figure><img src="../img/arm/B_endjoint60.png" alt="横の管の先端の連結"><figcaption>横の管の先端の連結（60番）。コの字の横板2枚と背板、黒いのがM3。</figcaption></figure>
+<figure><img src="../img/arm/B_mount74_cover.png" alt="ピニオンの囲い"><figcaption>74番のピニオンの囲い（上下用と横用、out61k に組み込み済み）。</figcaption></figure>
+</section>
+<h2>怪しい点</h2>
+<div class="risk">
+  <h3><span class="tag bad">怪しい</span>速さの計算が24Vのまま</h3>
+  <dl>
+    <dt>何が心配か</dt><dd>48番の計算は「比51・24V」で138mmが0.31〜0.37秒です。実物は12Vで、比は上下と同じ（1/27か1/100）で未確定です。</dd>
+    <dt>いまの考え</dt><dd>12Vで出し直した見込み：横で動く2.26kgを水平に、摩擦の係数0.1〜0.3で動かすと、138mmは 1/100 で約0.56〜0.58秒、1/27（推定）で約0.16〜0.18秒（加速は入れない下限）。横は止めておく力が要らないので、どちらでも足ります。</dd>
+    <dt>聞きたいこと</dt><dd>横の動きの速さは、この程度で足りるでしょうか。</dd>
+  </dl>
+</div>
+<div class="risk">
+  <h3><span class="tag bad">怪しい</span>ブロック間隔に対して、てこが長い</h3>
+  <dl>
+    <dt>何が心配か</dt><dd>横で動く物は約2.26kgで、いちばん前に出すとブロック1個に約113N、てこの比は約7.6倍です（約6.9N·m）。C-MLG9 の許容モーメントは原文を確かめていません。</dd>
+    <dt>いまの考え</dt><dd>上下より小さいが同じ種類の心配です。</dd>
+    <dt>聞きたいこと</dt><dd>C-MLG9 のこの使い方は、先輩の経験で無理がありそうですか。</dd>
+  </dl>
+</div>
+<div class="note bad">ブロックの間隔が記録で割れています。前は32.1mm（点検69・out61e）、今は61.1mm（out61f 以降、点検69の1番で広げた）です。古い記録を読むときは61.1mmを正としてください。<span class="src">（60 README 点検69 直し1の写し。未確認）</span></div>
+<div class="note warn">ブロック2番の下で、ベース板t5が柱から約16mm張り出しています（曲げは計算していません）。横板の端面にM3のねじ穴（t5に下穴2.5、肉1.25mm）を部室で開けられるか分かりません。横の管を肉厚t2に直した後の曲げの計算はありません。横のピニオンと小歯車はむき出しで、小歯車の上には板がありません。</div>
+<h2>参考にした所</h2><section>
+<p>先輩の上下の組みを横に置いたものです。先輩の機体のポールアームの横855の腕は別の仕組みです。重力がかからないので、がた（バックラッシ）の対策を重めにする、と46番に書いてあります。<span class="src">（46 README「横への流用」、S/学び.md の写し）</span> <span class="tag warn">未確認</span></p></section>
+<h2>強み</h2>
+<ul>
+<li>上下と同じ部品（ピニオン・小歯車・ラック・モーター）なので、予備を共通にできます。</li>
+<li>管の先と台車の連結は、M3 4本にして上の2本は約27Nになりました（手計算の概算）。<span class="tag warn">未確認</span></li>
+<li>ラックにかかる力は13N前後で、許容265Nに対して十分小さいです。<span class="tag warn">未確認</span></li>
+<li>out61k の検査で、横の重なりは歯のかみ合いの2件だけです。<span class="tag ok">済</span></li>
+</ul>
+<h2>こうしたらいい</h2>
+<ul>
+<li>上下と一緒に385の比と電圧を決め、速さを12Vで出し直す。</li>
+<li>横の管を25角にする（点検69の案、言葉だけ。今は肉厚t2を採用）。</li>
+<li>横の動きをやめて車体で寄せる（約1.2kg軽く、モーターが1つ減る）。上の聞きたいことのとおり、判断をお願いしたいです。</li>
+</ul>
+
+</body>
+</html>

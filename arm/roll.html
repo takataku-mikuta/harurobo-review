@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ロール</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<p class="crumb"><a href="../index.html">機体全体</a> ＞ <a href="index.html">アーム</a> ＞ ロール</p>
+<h1>ロール</h1>
+<p class="updated">最終更新 2026-12-05　対象の版 out61k</p>
+<p class="lead">手首の先で、ハンドをひねる所です。out61k では、位置決めピンの側の頬板をアルミにした R1e（案B）で固めました。</p>
+
+<h2>先輩に聞きたいこと</h2>
+<div class="note q">ロールの荷重は、爪の枠の筒（直径25）から薄型ベアリング6805ZZ ひとつで受け、サーボには回す力だけをかける作りです。曲げの定格は計算していません。6805ZZ ひとつで足りるか、同じ形を2つ並べる（61805/61806）ほうがよいか、どちらでしょうか。</div><div class="note q">軸受（6805ZZ）の交換は、枠 F1b を付けたままでは、下へ抜く手順が成り立たないという検査結果と、成り立つという検査結果が割れています。競技の前後に軸受を替える必要は実際にあるでしょうか。無いなら、この心配は捨ててよいでしょうか。</div><div class="note q">ロールの0.78mmの薄い壁（アルミ頬板のピン穴と連結ボルト穴の間）は、穴の配置で決まってしまいます。この薄さのまま進めてよいか、穴の位置を動かすべきか、どちらでしょうか。</div>
+<div class="note warn">このページの数字のうち、out61k の検査結果と 12/4 の本人決定は原文を開いて確かめました（済）。ほかの数字は 11/22 に作った説明ページからの写しで、原文の照合はこれからです（未確認）。図は古い版 out61i などのもので、図ごとに版を書きました。</div>
+<div class="note ok">本人決定 12/4：ロールは R1b を元にした R1e（案B）。位置決めピンのある側（世界の +x、ハンドの +y）の頬板をアルミにしてピン穴を持たせ、反対側を印刷にしました。ピン穴を応急で開ける手はやめました。出典：作業台/仕事/春ロボ/README.md「決めたこと」、out61k/報告.md。</div>
+<div class="note ok">R1e は out61k に組み込み済みです。4姿勢（start・floor_1L・tilt_m45・dice）で、重なりは既知5件のみ、相手無しねじ0、二重0、境目（ハンド×傾き）0。ピンと頬板の重なりは出ていません。重さは R1b と同じ 119.46g（つまり）／102.99g（目安）で、差は 0.00g（鏡写しのため）。<span class="tag ok">済</span> <span class="src">（out61k/報告.md、check61_*.json を開いて確認）</span></div>
+<h2>仕組み</h2><section>
+<p>手首の先で、ハンド（爪の組）をひねる所です。ロールのサーボ（STS3215）は傾き側に固定され、出力ホーンから下（爪の枠・爪サーボ・ラック・棒・ホルダー）だけが回ります。範囲は ±180°。重さと曲げは軸受が受け、サーボには回す力だけをかけます。<span class="src">（62 README、66_アーム説明/説明.md の写し）</span> <span class="tag warn">未確認</span></p>
+<figure><img src="../img/arm/A_roll_section66.png" alt="ロール軸を通る断面"><figcaption>ロール軸を通る断面（62番の形、古い形で、今の箱とは違います）。赤い矢印が重さと曲げの通り道：爪の枠の筒 → 6805ZZ → 手首金具 → 傾き側。</figcaption></figure>
+<div class="tablewrap"><table>
+<tr><th>項目</th><th>内容</th><th>状態・出典</th></tr>
+<tr><td>サーボ</td><td>STS3215（定格 0.98N·m、停動 2.94N·m、12V）。傾き側に固定</td><td><span class="tag warn">未確認</span> <span class="src">49/仕様.md（写し）</span></td></tr>
+<tr><td>荷重の通り道</td><td>筒 直径25（軸受の内輪）→ NSK 6805ZZ（内径25・外径37・幅7）→ 固定側の外輪座 → 傾き側。サーボには、ホーンのM3を通した回す力だけ</td><td><span class="tag warn">未確認</span> <span class="src">62 README 98〜105行</span></td></tr>
+<tr><td>ロール R1e（今の候補）</td><td>アルミ頬板（ピン穴つき）＋印刷頬板の2枚、連結ボルト M3x40×4、座、後ろの板、当て板。重さ 119.46g（つまり）／102.99g（目安）。アルミ 56.95g、印刷 62.51g</td><td><span class="tag ok">済</span> <span class="src">out61k/報告.md</span></td></tr>
+<tr><td>数字（150g）</td><td>曲げ 0.79N·m（衝撃3倍でも 1.15）。ロールはハンド全体の重さの約9%</td><td><span class="tag warn">未確認</span> <span class="src">72/_work/親のレビュー_1122.md、重さと傾きトルク_1122.md</span></td></tr>
+<tr><td>検査（R1b の形で）</td><td>ロール 90／-90／180° は重なり0、45° は既知1件（ホーン円板とハブ 45.2mm³）。サーボ交換は +x へ60mm まで重なり0</td><td><span class="tag warn">未確認</span> <span class="src">72/roll/報告_1122b.md。R1e では回していません</span></td></tr>
+</table></div>
+<figure><img src="../img/arm/roll72_R1b_oblique.png" alt="R1b を斜めから"><figcaption>R1b を斜めから（72番、R1e の元の形。R1e は頬板のアルミ側と印刷側が左右入れ替わるだけです）。橙が印刷、灰青がアルミ、黒がサーボ。</figcaption></figure>
+<figure><img src="../img/arm/roll72_R1b_exploded.png" alt="R1b の分解図"><figcaption>R1b の分解図（72番）。頬板2枚、間のブロック2個、座、後ろの板、当て板、サーボ、長いねじ、ナット。</figcaption></figure>
+<figure><img src="../img/arm/A_roll72_R1b_print.png" alt="R1b の印刷の向き"><figcaption>R1b の印刷の向き（72番、橙＝印刷、灰青＝アルミ）。板を寝かせて刷ります。</figcaption></figure>
+<figure><img src="../img/arm/A_roll72_R1b_rear_shim.png" alt="後ろの当て板の拡大"><figcaption>後ろの当て板（アルミ t2）とサーボの後ろ面の拡大（72番）。M2ねじ4本で穴のまわりを全周で受けます。</figcaption></figure>
+</section>
+<h2>怪しい点</h2>
+<div class="risk">
+  <h3><span class="tag bad">怪しい</span>軸受の交換ができるか、記録が割れている</h3>
+  <dl>
+    <dt>何が心配か</dt><dd>R1 と R1b の報告は「軸受は座ごと下へ抜ける。重なり0」ですが、この検査は爪と枠 F1 と抜くねじを外した状態です。Codex のロール案の報告は「F1b を固定したままだと、下へ2mmで底板が天板に 806mm³、軸受が筒に 209mm³ 重なる。成立する交換手順は確かめていない」です。</dd>
+    <dt>いまの考え</dt><dd>確かめるまでは「軸受交換ができる」と書かないことにしています。下の縁を別の押さえ（アルミ t2 のリング＋M2皿ねじ×3）にして、座を外さずに抜ける形にする案がありますが、形にしていません。</dd>
+    <dt>聞きたいこと</dt><dd>軸受を替える場面は実際にあるでしょうか。あるなら、この案でよいでしょうか。</dd>
+  </dl>
+</div>
+<div class="risk">
+  <h3><span class="tag bad">怪しい</span>6805ZZ ひとつで曲げを受けてよいか</h3>
+  <dl>
+    <dt>何が心配か</dt><dd>深溝玉軸受は隙間で傾きが出ます。曲げの定格は計算していません。</dd>
+    <dt>いまの考え</dt><dd>まず試して、がたが大きければ同じ形をもう1つか 61805/61806 の2つ並べます。</dd>
+    <dt>聞きたいこと</dt><dd>最初から2つにしておくべきでしょうか。</dd>
+  </dl>
+</div>
+<div class="risk">
+  <h3><span class="tag bad">怪しい</span>薄い壁と、アルミ加工</h3>
+  <dl>
+    <dt>何が心配か</dt><dd>壁 2.5mm を守れない所が4か所あり、いちばん薄いのは 0.78mm（頬板のピン穴と連結ボルト穴の間、63 の穴の配置で決まる）。アルミの加工も 穴あけ、座ぐり、U字の当て板の切り出しなど増えます。</dd>
+    <dt>いまの考え</dt><dd>R1e でもアルミと印刷の側が入れ替わっただけで、薄い壁は残っています（言葉の上での判断で、R1e の壁の数字は測り直していません）。</dd>
+    <dt>聞きたいこと</dt><dd>アルミ加工を部室や外注でやるとして、この薄さは現実的でしょうか。</dd>
+  </dl>
+</div>
+<div class="risk">
+  <h3><span class="tag bad">怪しい</span>ピンを受ける頬板の座ぐりに工具が入るか</h3>
+  <dl>
+    <dt>何が心配か</dt><dd>アルミ頬板のボルトの頭の座ぐりが、傾きの大きい歯車の円板の側に来ました。重なり検査は0ですが、ボルトの頭を回す工具が入るかは見ていません。</dd>
+    <dt>いまの考え</dt><dd>CAD Viewer での目視と、実際の工具の入りを土曜以降に確かめる予定です。</dd>
+    <dt>聞きたいこと</dt><dd>この配置で、六角レンチは入りそうでしょうか。</dd>
+  </dl>
+</div>
+<div class="note warn">未確認（out61k 報告）：72 の検査 check72rb.py の傾き側は、ハンドの向きが 61 と逆に写してあります。R1e で回していません。立体の目視、強度の出し直しもしていません（形の量が R1b と同じなので数字は同じ見込み）。</div>
+<div class="note warn">軸受の外輪の上向きの抜け止めは接着剤で、仮です。サーボ出力軸の許容荷重は原文に記載がなく、ホーンの穴の深さ・M2 の深さも測っていません。配線は付属15cmだと ±90 でもぎりぎりで、±180 は届かない見込み（250mm の線を使う前提）。<span class="tag warn">未確認</span></div>
+<div class="note warn">傾き -90 で、歯車の囲い（COVER=1）に後ろ板と止めねじが当たります。今は囲いを外してあります（COVER=0）。戻す時は逃げが要ります。<span class="tag warn">未確認</span> <span class="src">（62 README 327行の写し）</span></div>
+<div class="note warn">150g で出し直したのは傾きのトルク・ロールの曲げだけで、62・63の強度表は古い1L満水の前提のままです。軸の穴座標（STS3215 のねじ穴の位置）も実物のサーボでは測っていません。</div>
+<h2>参考にした所</h2><section>
+<ul>
+<li>STS3215 の使い方は SO-ARM100／SO-101 の組立説明（両ホーンを付ける）を参考にしました。</li>
+<li>先輩の機体・夏ロボ2026から、ロールの形（頬板・座・ハブ）を取り入れた記録はありません。先輩のリングアームは別の作りで、555で回す軸を使っています。<span class="src">（S/学び.md 28行の写し）</span></li>
+<li>Codex（別のAI）のレビューは、「荷重を筒・軸受・外輪座から枠へ渡し、サーボには回転だけ」の考えは残したい、後ろの M2 穴は座金でなく別の取付板に、と言っています。その軽量案（79.15g）は Codex 自身が製作保留にしたので採っていません。<span class="src">（REVIEW_harurobo_arm.md、codex-cad/roll/out/報告.md の写し）</span></li>
+</ul>
+</section>
+<h2>強み</h2>
+<ul>
+<li>荷重の通り道が見える形です（筒 → 軸受 → 箱 → 傾き）。サーボには回す力だけがかかります。</li>
+<li>out61k の4姿勢の検査で、ピン穴まわりの重なりが出ません。<span class="tag ok">済</span></li>
+<li>後ろの M2 穴を、全周で受けるアルミ t2 の別板に直しました（穴のまわり67%→100%）。<span class="tag warn">未確認</span></li>
+<li>サーボ交換が +x の開口から行えます。<span class="tag warn">未確認</span></li>
+</ul>
+<h2>こうしたらいい</h2>
+<ul>
+<li>軸受交換の手順を、F1b を付けたままの形で確かめ直す。</li>
+<li>150g で、62・63の強度表を出し直す。</li>
+<li>試し刷りの小片で、薄い壁などを確かめる。</li>
+<li>6805ZZ でがたが大きければ、2つにする。</li>
+<li>ロールを軽くする手：後ろの板の上面を帯だけ残してくぼませる（約-4g）、座の台を中抜き（約-3g）。ロールの軽さは傾きに約9%しか効かないので急ぎません。</li>
+</ul>
+
+</body>
+</html>

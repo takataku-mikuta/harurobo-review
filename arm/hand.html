@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ハンド（爪・枠・棒ホルダー）</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<p class="crumb"><a href="../index.html">機体全体</a> ＞ <a href="index.html">アーム</a> ＞ ハンド（爪・枠・棒ホルダー）</p>
+<h1>ハンド（爪・枠・棒ホルダー）</h1>
+<p class="updated">最終更新 2026-12-05　対象の版 out61k</p>
+<p class="lead">アームの先で、水の入った容器をつかむ部分です。爪はサーボとラックで左右に開閉し、棒に沿って動きます。out61k では爪 C1c、枠 F1b、棒ホルダー H1b で固めました。</p>
+
+<h2>先輩に聞きたいこと</h2>
+<div class="note q">爪を動かすサーボの握る力が、止まるまで回った時で片側107Nあります。持つ水は150gだけです。サーボのトルク上限を下げて使う（A）のと、爪を細く軽く作り直す（B）のとでは、どちらが現実的でしょうか。</div><div class="note q">つかむ棒（直径8、長さ255）は、SUSの中空（肉厚1、1本44g）で仮置きです。アルミにすると棒のたわみが2.9倍になります。SUS と アルミ のどちらにするのがよいでしょうか。</div><div class="note q">爪は、寝かせて刷れる簡単な形の印刷部品（板4枚、横棒3本など）をねじでつなぐ作りです。競技中の衝撃や、サイコロ150角を持つ使い方で、この作りは持ちそうでしょうか。</div>
+<div class="note warn">このページの数字のうち、out61k の検査結果と 12/4 の本人決定は原文を開いて確かめました（済）。ほかの数字は 11/22 に作った説明ページからの写しで、原文の照合はこれからです（未確認）。図は古い版 out61i などのもので、図ごとに版を書きました。</div>
+<div class="note ok">本人決定 12/4：爪は C1c で固めました。C1d（軽くする案）は採りません。出典：作業台/仕事/春ロボ/README.md「決めたこと」。</div>
+<div class="note ok">ハンドは72番の形（C1c＋枠 F1b＋棒ホルダー H1b）が out61k の1台に組み込まれています。4姿勢の検査で重なりは歯のかみ合いの既知5件だけ、相手無しねじ0、二重0、ハンド×傾きの境目0です。<span class="src">（出典：R/61_アーム統合_修正版/out61k/報告.md、check61_*.json を開いて確認）</span></div>
+<h2>仕組み</h2><section>
+<p>流れは「サーボ → ピニオン（歯車）→ ラックを兼ねた爪 → 棒に沿って開閉」です。爪サーボ（STS3215）の軸のピニオンに、爪の板2枚が逆向きにかみ合います。爪は棒に沿って動き、棒は棒ホルダーが支え、ホルダーは枠にぶら下がります。<span class="src">（出典：72_ハンド作り直し_1120/README.md）</span></p>
+<figure><img src="../img/arm/claw72_C1c_oblique.png" alt="爪 C1c を斜めから"><figcaption>爪 C1c を斜め2方向から（72番の部品単位の図で、out61k の組立図ではありません）。橙が印刷、上の灰色の円盤がピニオン、灰色の丸棒が棒です。図の中の題は文字化けしています。</figcaption></figure>
+<figure><img src="../img/arm/claw72_C1c_exploded.png" alt="爪 C1c の分解図"><figcaption>C1c の分解図（72番）。板4枚、受けブロック2個、横棒、ねじ、ナット、ラックのL字。</figcaption></figure>
+<div class="tablewrap"><table>
+<tr><th>部品</th><th>内容</th><th>状態・出典</th></tr>
+<tr><td>動き</td><td>爪サーボが直接開閉。ピニオン半径20、片側14N、静止保持 0.56N·m。開き片側 0〜84mm、棒は255mm</td><td><span class="tag warn">未確認</span> <span class="src">49/トルク計算.md、00_アームの今の正.md（写し）</span></td></tr>
+<tr><td>爪 C1c</td><td>片側：「く」の字の板4枚、横棒3本、受けブロック2個、ラックのL字1個＝印刷10個。ねじは片側18本。重さは片側110.4g（印刷だけ）。パッドは外す</td><td><span class="tag warn">未確認</span> <span class="src">72/候補一覧.md（写し）</span></td></tr>
+<tr><td>枠 F1b</td><td>印刷6個。目安116.9g。爪サーボの土台で、棒ホルダーの吊りとロールの座を兼ねる</td><td><span class="tag warn">未確認</span> <span class="src">72/frame/報告_1122.md（写し）</span></td></tr>
+<tr><td>棒ホルダー H1b</td><td>片側2個、両側で印刷4個、目安46.6g。棚へ M3x12×2＋角ナット</td><td><span class="tag warn">未確認</span> <span class="src">72/holder/報告_1122b.md（写し）</span></td></tr>
+<tr><td>棒・セットカラー</td><td>棒 直径8。片側は行き止まり、反対側は印刷のセットカラー（内径8.5、外径16、幅4.8、止めねじM2）</td><td><span class="tag warn">未確認</span> <span class="src">62 README（写し）</span></td></tr>
+<tr><td>印刷の見込み</td><td>23種36個がすべてA1 miniの180角に入る。約15時間・407.9g。プリンタへは送っていない</td><td><span class="tag warn">未確認</span> <span class="src">72/_work/slice_1122/報告.md（写し）</span></td></tr>
+<tr><td>検査</td><td>out61k の4姿勢：重なり既知5件のみ、相手無しねじ0、二重0、浮き2（start・floor_1L・dice。棒ホルダー端の0.1mmの設計すきま）、tilt_m45 は浮き0</td><td><span class="tag ok">済</span> <span class="src">out61k/報告.md、check61_*.json</span></td></tr>
+</table></div>
+<figure><img src="../img/arm/frame72_F1b_oblique.png" alt="枠 F1b を斜めから"><figcaption>枠 F1b を斜め2方向から（72番、爪とホルダーは省略）。橙の天板、灰色のハブ円板、黒いサーボ。</figcaption></figure>
+<figure><img src="../img/arm/frame72_F1b_exploded.png" alt="枠 F1b の分解図"><figcaption>F1b の分解図（72番）。天板、筒とハブ、上下の挟み板、側ブロック2個、サーボ、長いねじ。</figcaption></figure>
+<figure><img src="../img/arm/holder72_H1b_oblique.png" alt="棒ホルダー H1b"><figcaption>棒ホルダー H1b（72番、片側）。背骨と端の箱が棒を支え、F1b の側ブロックにつながります。</figcaption></figure>
+<figure><img src="../img/arm/A_holder72_H1b_joint.png" alt="H1b のつなぎの拡大"><figcaption>H1b のつなぎの拡大（72番）。真ん中の箱に舌が付き、舌を留める2本のねじが見えます。</figcaption></figure>
+<p>サーボの交換：爪を開いた姿勢なら下から M3x50×4 を外してサーボの組を下へ抜きます。閉じたまま（停電など）でも、F1b なら工具が通る記録です。<span class="src">（72/frame/報告_1122.md 50〜58行の写し）</span> <span class="tag warn">未確認</span></p>
+</section>
+<h2>怪しい点</h2>
+<div class="risk">
+  <h3><span class="tag bad">怪しい</span>握る力が水に対して大きい</h3>
+  <dl>
+    <dt>何が心配か</dt><dd>爪の強さは水ではなく、爪サーボの止まるまでの力（ラックで107N）で決めてあります。持つ水は150gなので、指を挟む力としても、容器をつぶす力としても大きすぎます。パッドを外した爪で容器が滑らないか、片当たりしないかも見ていません。</dd>
+    <dt>いまの考え</dt><dd>トルク上限をサーボのメモリで設定できます（出典は Waveshare の表で、Feetech 公式ではありません）。実機ではまだ試していません。</dd>
+    <dt>聞きたいこと</dt><dd>上限を下げて使うのと、爪を軽くするのと、どちらを先にやるのがよいでしょうか。</dd>
+  </dl>
+</div>
+<div class="risk">
+  <h3><span class="tag bad">怪しい</span>強度は手計算だけで、印刷もまだ</h3>
+  <dl>
+    <dt>何が心配か</dt><dd>72番の部品は強さの計算機シミュレーションも実際の印刷もまだです。爪でいちばん低い安全率は、受けブロックのねじ 1.85、前の壁 1.9、枠の背当て 1.9（手計算）。検査の「重なり0」は、ねじの底付きやかかり長さを見ていません。</dd>
+    <dt>いまの考え</dt><dd>試し刷りの小片8個（1時間16分・36g）で、あやしい所だけ先に確かめる予定です。プリンタへは未送信。</dd>
+    <dt>聞きたいこと</dt><dd>印刷の爪で、この安全率の見方は甘いでしょうか。試し刷りで先に見るべき所があれば教えてください。</dd>
+  </dl>
+</div>
+<div class="risk">
+  <h3><span class="tag bad">怪しい</span>棒の材料と肉厚が仮</h3>
+  <dl>
+    <dt>何が心配か</dt><dd>今の記録は SUS 中空・肉厚1で1本44gです。棒ホルダーの強度計算は鋼と仮定しました。アルミだとたわみが2.9倍です。</dd>
+    <dt>いまの考え</dt><dd>材料が決まるまで SUS 中空のつもりで進めます。</dd>
+    <dt>聞きたいこと</dt><dd>手に入りやすく、たわまない棒は何がよいでしょうか。</dd>
+  </dl>
+</div>
+<div class="risk">
+  <h3><span class="tag bad">怪しい</span>H1b は印刷で警告が出る</h3>
+  <dl>
+    <dt>何が心配か</dt><dd>舌の溝の天井（幅14.2×長さ27の橋）が浮いた片持ちになります。ナットの強さ（安全率1.50）は指先締めが前提で、強く締めるともちません。</dd>
+    <dt>いまの考え</dt><dd>45度の屋根にするか、天井の下に0.2〜0.3mmの捨て層を入れる案を検討中（言葉だけ）。</dd>
+    <dt>聞きたいこと</dt><dd>印刷でこの形を成功させるコツがあれば教えてください。</dd>
+  </dl>
+</div>
+<div class="risk">
+  <h3><span class="tag bad">怪しい</span>閉じたままのサーボ交換と、爪の重さ</h3>
+  <dl>
+    <dt>何が心配か</dt><dd>爪2つ（約220g）を両手で下ろせるか、レンチが届くか、停電時に手でサーボを回して開けられるかは実物で未確認です。</dd>
+    <dt>いまの考え</dt><dd>形の上では通りますが、実物で確かめます。</dd>
+    <dt>聞きたいこと</dt><dd>競技中にサーボ交換が要るとしたら、何分くらいで済ませる想定でよいでしょうか。</dd>
+  </dl>
+</div>
+<div class="note bad">重さの記録が割れています。ハンド全体は目安885g・つまり1047g、スライサーで置き換えると約835g、別の記録は約0.8kg。印刷部品の合計は約410g（72）と407.9g（スライサー、1個ずつの和）。どれが正しいかは決めていません。傾きのモーメントも835gでは出し直していません。<span class="src">（72/_work/重さと傾きトルク_1122.md、slice_1122/報告.md の写し。未確認）</span></div>
+<div class="note warn">持つ水は150g（ルール原文）です。150gで出し直したのは傾きのトルクとロールの曲げなどで、62・63の強度表と歯車の強度は古い1L満水の前提のままです。爪の強さは水に関係しないので影響を受けません。<span class="src">（72/_work/親のレビュー_1122.md の写し）</span></div>
+<div class="note warn">STS3215 の穴の深さと M2 自己タップの有効深さは測っていません。部室で測る予定です。</div>
+<h2>参考にした所</h2><section>
+<div class="tablewrap"><table>
+<tr><th></th><th>先輩のポールアームの手</th><th>先輩のリングアームの爪</th><th>うち（72番）</th></tr>
+<tr><td>形</td><td>横855の腕の両端に半円カップ2連（印刷）</td><td>縦長の板の爪2組、角パイプと棒</td><td>「く」の字の板4枚の爪＋ラック板2枚</td></tr>
+<tr><td>動かし方</td><td>スライドと空気のシリンダ</td><td>リニアガイドと空気のシリンダ（ストローク130）</td><td>サーボ STS3215＋ピニオン＋ラック</td></tr>
+<tr><td>出典</td><td>S/学び.md 25・13行</td><td>S/学び.md 28行</td><td>72 README</td></tr>
+</table></div>
+<figure><img src="../img/arm/senpai2026_polearm_hand_cups_iso.png" alt="先輩のポールアームの手"><figcaption>先輩（春ロボ2026）のポールアームの手1組。半円のカップが2連。先輩のCADを読み取った図です。</figcaption></figure>
+<figure><img src="../img/arm/B_senpai_ringarm_iso.png" alt="先輩のリングアーム"><figcaption>先輩のリングアーム。縦長の板の爪が2組ずつあります。</figcaption></figure>
+<ul>
+<li>取り入れたのは、セットカラーの発想（先輩の部品を見て印刷部品にしました）と、「形の複雑な保持具は3Dプリント」「同じ板を使い回す」という作り方の型です。爪の形・案内・駆動を流用した記録はありません。先輩の手は空気、うちはサーボとラックで動きます。<span class="src">（62 README 108行、S/学び.md 10〜14行の写し）</span></li>
+<li>夏ロボ2026の大人アームの実機ハンドは、サーボ＋ピニオン＋ラック2本で、爪を丸棒2本に通して滑らせる形でした。「爪の板とピニオンはそのまま、案内だけ丸棒2本」にしたのが今の考えの元です。<span class="src">（夏ロボ2026_流用/README.md の写し）</span></li>
+<li>STS3215 の使い方は SO-ARM100／SO-101（lerobot の組立説明）を参考にしました。</li>
+</ul>
+<figure><img src="../img/arm/hand_sketch_by_owner_1120.png" alt="本人の手描き図"><figcaption>本人の手描き図（11/20）。左上が「く」の字の板の断面、右が板4枚と横棒3本の格子、左下が歯のついたL字。72番の元の考えです。</figcaption></figure>
+</section>
+<h2>強み</h2>
+<ul>
+<li>out61k の1台で、ハンドまわりの重なり・相手無しねじ・二重が0です。<span class="tag ok">済</span> <span class="src">（check61_*.json）</span></li>
+<li>閉じたままのサーボ交換が F1b で通る記録です。<span class="tag warn">未確認</span></li>
+<li>別の見直し（Codex）では、F1b は「このまま刷ってよい」。筒の溝底から中央穴まで 5.41mm 残ります。<span class="tag warn">未確認</span> <span class="src">（72/_work/見直し_1122.md）</span></li>
+<li>部品を1つずつ交換できます（爪は受けブロックだけ、ホルダーは棚の上から、サーボは下へ）。<span class="tag warn">未確認</span></li>
+<li>傾きサーボには余裕があります。150gを水平に持って、サーボ軸 0.52〜0.61N·m（停動の18〜21%）。<span class="tag warn">未確認</span> <span class="src">（72/_work/重さと傾きトルク_1122.md）</span></li>
+</ul>
+<h2>こうしたらいい</h2>
+<ul>
+<li>試し刷りの小片8個で、筒・受けブロック・ラックの足・頬板の穴まわり・ホルダーの端と舌を先に確かめる（形あり・未刷）。</li>
+<li>実印刷で、B_a の窓の天井（18mmの橋）、側ブロック（床273mm²・高さ84mmの倒れ・反り）を見る。</li>
+<li>150g で、62・63の強度表と歯車の強度を出し直す（言葉だけ）。</li>
+<li>軽くする手：天板 t4→3、側ブロックの棚を短く、挟み板の柱 直径9→8（未検討）。</li>
+<li>部室で測る：STS3215 の穴の深さ。</li>
+</ul>
+
+</body>
+</html>
