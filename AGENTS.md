@@ -75,7 +75,9 @@ AGENTS.md             この説明書（CLAUDE.md は「これを読め」だけ
 
 ## 公開のしかた
 - **push は本人が「送って」と言ったときだけ**（外への送信なので）。AIはコミットまで。
-- 送り先：GitHub の `harurobo-review` リポジトリ、GitHub Pages は main の一番上のフォルダ。
+- 送り先：https://github.com/takataku-mikuta/harurobo-review （公開）、GitHub Pages は main の一番上のフォルダ。
+- 先輩に渡すリンク：https://takataku-mikuta.github.io/harurobo-review/
+- 送るのは本人。Claude は安全フックで送信を止められているので、コミットまでして本人に送信の命令を頼む。
 - 反映は push の1〜2分後。見る側は再読み込みが要る。
 - Claude が使えるときは、同じ中身をアーティファクトにも出してよい（おまけ。正は GitHub Pages）。
 
@@ -88,6 +90,7 @@ AGENTS.md             この説明書（CLAUDE.md は「これを読め」だけ
 | レール・足回り | 準備中 |
 
 ## 作業の記録（新しいものを上に。日時・誰・何をした・確かめたこと）
+- 2026-12-04 23:51 Claude：本人が公開リポジトリを作って送り、Pages を有効にした。公開リンクで入口・アーム・上下・図・style.css が200を返すことを確かめた。
 - 2026-12-05 Claude担当：arm/ の部分ごと7ページと img/arm/ の図32枚（約5.1MB）を作った。確かめた：幅1280・390、明るい・暗い、画像切れ0・横はみ出し0、check_links は arm/index.html 未作成の分だけ。
 - 2026-12-04 23:30 Claude担当：arm/index.html と img/arm/arm_out61k_*.png（4姿勢、STEPから自作の簡易図）を作った。確かめた：幅1280・390、明るい・暗い、横はみ出しなし、画像切れなし、check_links.py 問題なし。未確認：アクチュエーター表の数字は材料メモの写し
 - 2026-12-04 23:20 Claude：骨組み（この説明書、style.css、_template.html、index.html）を作った。
