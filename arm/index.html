@@ -10,122 +10,176 @@
 <body>
 <p class="crumb"><a href="../index.html">機体全体</a> ＞ アーム</p>
 <h1>アームの設計</h1>
-<p class="updated">最終更新 2026-12-04　対象の版 out61k</p>
-<p class="lead">機体の左側に付けるアームです。上下と横の直交2軸で動かし、先に手首の傾き・ロール・板で挟む爪が付きます。共通ゾーン11・12にボトルを置くこと、雑草のボトルを起こすこと、サイコロを回すことが仕事です。先頭に先輩へ聞きたいことをまとめました。</p>
+<p class="updated">最終更新 2026-12-05　対象の版 out61k</p>
+<p class="lead">機体の左に付けるアームです。図を先に見て、気になる所で止まってください。先輩への質問は、その話をしている所に置きました（青い囲み）。</p>
 
-<h2>先輩に聞きたいこと</h2>
-<div class="note q"><b>1. 上下の案内ブロック。</b>2個の間隔は30.2mmで、下に約944gの手首とハンドが吊られます。このまま振れ止めのローラーを足して使うか、間隔を広げるかのどちらがよいでしょう。広げると高さが増え、開始時の700に近づきます。</div>
-<div class="note q"><b>2. 上下の減速比。</b>1:100 なら321.5mmを約1.4秒、1:27 なら約0.5秒ですが、保持の電流が停動の約3割になります。先輩の機体はどちらでしたか。1.4秒は競技で遅すぎますか。</div>
-<div class="note q"><b>3. 樹脂ラックの留め方。</b>市販の樹脂ラック（取付穴なし）を角パイプに、両面テープとM3x6を3本で留める案です。この本数で足りますか。先輩はどう留めましたか。</div>
-<div class="note q"><b>4. 開始時の高さ。</b>上下を8mm下げて697.2mmまで入れます。レール側の出し口が698.7mmで、余りは1.3mmです。700mm以内の測り方は、外接箱で見てよいですか。</div>
-<div class="note q"><b>5. 手先と車輪。</b>開始姿勢では手先が左前の車輪の上に重なります。手先を右へ138mmずらす案と、手を倒して車輪の上を通す案のどちらがよいでしょう。</div>
-<div class="note q"><b>6. ロールの重さ。</b>ロールは約119gで、手首の傾きの負担の約9%です。これ以上軽くする価値はありますか。アルミの頬板で十分でしょうか。</div>
-<p class="src">詳しい理由は下の「怪しい点」にあります。</p>
+<h2>1　アームの全体</h2>
+<figure class="fig-big"><img src="../img/arm/arm_out61k_groups.png" alt="アーム全体の開始姿勢を6つのまとまりで塗り分けた図。台、横に動く所、上下に動く所、傾き、ロール、爪とハンド"><figcaption>開始姿勢 start（out61k）。ステップのファイルから自作した図。部品名の頭でまとまりに分けて塗った（決め方は説明書の作業記録）</figcaption></figure>
+<p>アームは5つの動きでできています。台に付いた横の動きの先に上下、その先に傾き・ロール・爪が付きます。</p>
+<div class="diagram">
+<svg viewBox="0 0 600 360" role="img" aria-labelledby="mot-t">
+<title id="mot-t">5つの動きの模式図。台から横、上下、傾き、ロール、爪の開閉の順につながる</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+<line x1="20" y1="338" x2="590" y2="338" class="dash"/>
+<rect x="20" y="40" width="110" height="52" class="fillh"/><text x="75" y="72" text-anchor="middle">台（固定）</text>
+<rect x="130" y="55" width="320" height="22" class="box"/>
+<line x1="170" y1="118" x2="400" y2="118" class="acc" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="285" y="148" text-anchor="middle">① 横（前後）</text>
+<rect x="420" y="40" width="24" height="212" class="box"/>
+<line x1="490" y1="90" x2="490" y2="220" class="acc" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="502" y="160">② 上下</text>
+<rect x="400" y="252" width="64" height="26" class="fillh"/>
+<path d="M472 250 Q512 248 506 282" class="acc" marker-end="url(#ah)"/>
+<text x="404" y="300" text-anchor="end" class="sub">　</text>
+<text x="518" y="262">③ 傾き</text>
+<rect x="408" y="278" width="48" height="16" class="box"/>
+<ellipse cx="432" cy="286" rx="40" ry="9" class="dash"/>
+<text x="340" y="262" text-anchor="end">④ ロール</text>
+<line x1="344" y1="258" x2="398" y2="284" class="ln"/>
+<rect x="400" y="294" width="14" height="44" class="fillh"/><rect x="450" y="294" width="14" height="44" class="fillh"/>
+<line x1="418" y1="316" x2="446" y2="316" class="acc" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="340" y="326" text-anchor="end">⑤ 爪の開閉</text>
+<line x1="344" y1="322" x2="396" y2="318" class="ln"/>
+<text x="20" y="22" class="sub">横から見た模式図（実寸ではない）</text>
+</svg>
+</div>
+<div class="note q"><b>最初に見てほしい点。</b>横と上下の直交2軸で、旋回はありません。この形でゾーン11・12に届く前提です。ほかの形のほうがよければ、なぜこの形か（章3）を見て教えてください。</div>
 
-<h2>なぜこの機構か</h2>
-<section>
-<p><b>ルール。</b>ボトルは水が150gで、機体は20kg以下、開始時700mmの立方体、競技中1000mmの立方体に収めます。共通ゾーンは1〜12の12個で、桜のボトルが接地していれば1本30点です。<span class="src">（出典：競技課題 v1.0.1、Vault 66 の転記。点数は原文未確認）</span></p>
-<p><b>勝ち方。</b>確実に点を取る形を目指します。人手は1年生5人で全員が初心者のため、難しい機構は避けます。右の側面のレールがゾーン1〜10を担当し、アームはゾーン11・12に置きます。12は立てて置きます。<span class="src">（出典：チームの引き継ぎ README、11/17 決定）</span></p>
-<p><b>アームに任せる仕事。</b>ゾーン11・12へのボトルの設置、雑草のボトルを起こすこと、サイコロを回して目を揃えることの3つです。</p>
-<p><b>選んだ形。</b>上下と横の直動2軸と、手首の傾き・ロール・爪の3つです。</p>
-<ul>
-<li>上下と横は先輩の機体と同じ、ラックとピニオンです。先輩の部品を流用でき、仕組みが見て分かります。</li>
-<li>傾きは、持ったボトルを水平から下向きへ振るために付けます。</li>
-<li>ロールは、倒れたボトルが共通ゾーンを横切る向きにも寝られるため、爪の向きを変えるために付けます。<span class="src">（出典：Vault 50 の実測、11/2）</span></li>
-<li>爪は板で挟みます。ボトルの胴もサイコロも同じ爪で扱います。</li>
-</ul>
+<h2>2　アームの仕事</h2>
+<p>仕事は3つです。ゾーン11・12へボトルを置く（12は立てる）、雑草のボトルを起こす、サイコロを回す。図はどれも out61k の横から見た姿勢で、近い姿勢のものを当てています。</p>
+<div class="grid">
+<div class="card"><h3>はじめの姿勢</h3><img src="../img/arm/arm_pose_start.png" alt="開始姿勢を横から見た図"><p>手を下に垂らして始める。外形 255.8×550.2×691.2。</p></div>
+<div class="card"><h3>ゾーンに置く</h3><img src="../img/arm/arm_pose_floor_1L.png" alt="上下を下げ、手を前へ出してボトルを胴で持つ姿勢"><p>横へ伸ばし、上から下ろして離す。水は150g。</p><p class="cap">姿勢 floor_1L（ボトルは灰色）</p></div>
+<div class="card"><h3>12に立てて置く</h3><img src="../img/arm/arm_pose_tilt_m45.png" alt="手首を45度傾けた姿勢"><p>持ったボトルを傾けて立てる。傾きは−90〜＋10度。</p><p class="cap">姿勢 tilt_m45（途中の45度）</p></div>
+<div class="card"><h3>雑草を起こす</h3><img src="../img/arm/arm_pose_floor_1L.png" alt="床の倒れたボトルを胴で挟む姿勢の代わりの図"><p>倒れたボトル（高さ280、胴Ø80）を胴で挟み、立てる。</p><p class="cap">倒れた姿勢の図は無く、floor_1L で代用。雑草が同じボトルかは未確認</p></div>
+<div class="card"><h3>サイコロ</h3><img src="../img/arm/arm_pose_dice.png" alt="サイコロを挟んで前へ伸ばした姿勢"><p>15cm角のスポンジを挟み、持ち上げて180度返す。爪は全開200mm。</p><p class="cap">姿勢 dice</p></div>
+</div>
+<div class="note q"><b>はじめの姿勢の高さ。</b>上下を8mm下げて697.2mmまで入れます。レール側の出し口が698.7mmで、余りは1.3mmです。700mm以内の測り方は、外接箱で見てよいですか。</div>
+<div class="note q"><b>手先と車輪。</b>開始姿勢では手先が左前の車輪の上に重なります。手先を右へ138mmずらす案と、手を倒して車輪の上を通す案のどちらがよいでしょう。<span class="src">（出典：R/75_配置図_案5b/報告.md）</span></div>
+<details><summary>4姿勢の外形と、原文未確認の点</summary>
 <div class="tablewrap"><table>
-<tr><th>捨てた案</th><th>理由</th><th>出典</th></tr>
-<tr><td>首のつばを掛けて吊るフォーク</td><td>吊ると走ったあとに揺れる。つばの数mmに合わせる位置合わせがきつい</td><td class="src">Vault 19（10/13。のちに置き換え済み）</td></tr>
-<tr><td>関節5つの1本ずつ置くクレーン</td><td>1本ずつで遅く、6本取るのに十数秒かかる見込み</td><td class="src">Vault 19</td></tr>
-<tr><td>先輩と同じ旋回する円筒座標型</td><td>旋回が要る。直交2軸なら旋回のモーターと内歯のリングが要らない</td><td class="src">Vault 47・48</td></tr>
-<tr><td>送りねじ・ベルト・エアシリンダー</td><td>送りねじは遅い、ベルトは張りの調整が要る、エアは止まる位置が両端だけ</td><td class="src">Vault 48</td></tr>
+<tr><th>姿勢</th><th>外形 mm（幅×奥行×高さ）</th><th>出典</th></tr>
+<tr><td>start</td><td>255.8×550.2×691.2</td><td class="src">check61_start.json</td></tr>
+<tr><td>floor_1L（上下 V=8.6）</td><td>255.8×728.1×565.6</td><td class="src">check61_floor_1L.json</td></tr>
+<tr><td>tilt_m45</td><td>276.3×659.7×652.9</td><td class="src">check61_tilt_m45.json</td></tr>
+<tr><td>dice（上下 V=66）</td><td>255.8×770.3×511.2</td><td class="src">check61_dice.json</td></tr>
 </table></div>
-<div class="note bad">作戦はノートどうしで変わっています。Vault 66（11/15）は「レールは要らなくなる可能性、ちりとりを使う」と書き、チームの引き継ぎ（12/4）は「右レール＋左アーム、ちりとりは今は無し」です。このページは引き継ぎの「今の構成」に従いました。Vault 19 の勝率の数字は10月の旧案の見積もりで、今の機体には使っていません。</div>
-</section>
+<div class="note warn">姿勢の呼び名の意味は、記録の名前と外形から読んだ説明です。上下の値は floor_1L と dice だけ報告にあり、ほかの軸の値は原文未確認です。水は150gで、1Lを満水にした1.04kgの古い数字は誤りです（出典：競技課題 v1.0.1、本人訂正 11/22）。</div>
+</details>
 
-<h2>アームの仕事</h2>
-<section>
-<div class="tablewrap"><table>
-<tr><th>仕事</th><th>必要な動き</th><th>範囲・重さ</th><th>出典</th></tr>
-<tr><td>ゾーン11・12に置く</td><td>横へ伸ばし、上から下ろして離す。12は立てる</td><td>横 0〜138mm、上下のストローク321.5mm。水は150g</td><td class="src">README、材料B</td></tr>
-<tr><td>雑草を起こす</td><td>倒れたボトルを胴で挟み、傾けて立てる</td><td>ボトルは高さ280mm、胴Ø80（実測、除草剤のラベル。雑草も同じボトルかは未確認）。持つ重さは150g</td><td class="src">Vault 50（11/2）、競技課題</td></tr>
-<tr><td>サイコロを回す</td><td>15cm角のスポンジを挟み、持ち上げて180度返す</td><td>爪の開きは片側0〜84mm、全開200mm</td><td class="src">Vault 47、材料A</td></tr>
-</table></div>
-<p>水は150gです。1Lを満水にした1.04kgで計算した古い数字は誤りで、使いません。<span class="src">（出典：競技課題 v1.0.1、本人訂正 11/22）</span></p>
-<h3>4つの姿勢</h3>
-<div class="tablewrap"><table>
-<tr><th>姿勢</th><th>何の姿勢か</th><th>外形 mm（幅×奥行×高さ）</th><th>出典</th></tr>
-<tr><td>start</td><td>開始姿勢。手を下に垂らした形</td><td>255.8×550.2×691.2</td><td class="src">check61_start.json</td></tr>
-<tr><td>floor_1L</td><td>床に置いた1Lのボトルを胴で挟む。上下を下限近く（V=8.6）まで下げる</td><td>255.8×728.1×565.6</td><td class="src">check61_floor_1L.json</td></tr>
-<tr><td>tilt_m45</td><td>手首を45度傾けた途中の姿勢。爪は開き切り</td><td>276.3×659.7×652.9</td><td class="src">check61_tilt_m45.json</td></tr>
-<tr><td>dice</td><td>サイコロを挟んで回す姿勢。前へ伸ばす</td><td>255.8×770.3×511.2</td><td class="src">check61_dice.json</td></tr>
-</table></div>
-<figure><img src="../img/arm/arm_out61k_start.png" alt="開始姿勢を斜め・右・正面から見た図"><figcaption>開始姿勢 start（out61k）。ステップのファイルから自分で描いた簡易図で、陰影だけでねじや色は無い</figcaption></figure>
-<figure><img src="../img/arm/arm_out61k_floor_1L.png" alt="床の1Lボトルを持つ姿勢"><figcaption>floor_1L。上下を下げ、横へ伸ばした姿勢（out61k）</figcaption></figure>
-<figure><img src="../img/arm/arm_out61k_tilt_m45.png" alt="手首を45度傾けた姿勢"><figcaption>tilt_m45（out61k）</figcaption></figure>
-<figure><img src="../img/arm/arm_out61k_dice.png" alt="サイコロの姿勢"><figcaption>dice（out61k）</figcaption></figure>
-<div class="note warn">姿勢の呼び名の意味は、記録の名前と外形から読んだ説明です。姿勢ごとの各軸の値は、floor_1L の上下 V=8.6 と dice の上下 V=66 が報告にあるだけで、ほかは原文未確認です。</div>
-</section>
+<h2>3　なぜこの形か</h2>
+<div class="diagram">
+<svg viewBox="0 0 520 400" role="img" aria-labelledby="top-t">
+<title id="top-t">機体を上から見た模式図。左にアーム、右にレール、前にゾーン12とゾーン11</title>
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+<rect x="110" y="20" width="130" height="90" class="dash"/><text x="175" y="52" text-anchor="middle">ゾーン12</text><text x="175" y="76" text-anchor="middle" class="sub">立てて置く</text>
+<rect x="270" y="20" width="130" height="90" class="dash"/><text x="335" y="52" text-anchor="middle">ゾーン11</text>
+<rect x="100" y="170" width="310" height="215" class="box"/>
+<text x="255" y="380" text-anchor="middle" class="sub">機体を上から見た図　前が上</text>
+<rect x="116" y="204" width="104" height="164" class="fillh"/><text x="168" y="276" text-anchor="middle">左</text><text x="168" y="298" text-anchor="middle">アーム</text>
+<rect x="334" y="204" width="62" height="164" class="fillh"/><text x="365" y="276" text-anchor="middle">右</text><text x="365" y="298" text-anchor="middle">レール</text>
+<line x1="150" y1="200" x2="170" y2="118" class="acc" marker-end="url(#ah2)"/>
+<line x1="190" y1="200" x2="320" y2="118" class="acc" marker-end="url(#ah2)"/>
+<line x1="396" y1="290" x2="500" y2="290" class="ln" marker-end="url(#ah2)"/>
+<text x="508" y="268" text-anchor="end">ゾーン1〜10へ</text>
+</svg>
+</div>
+<p>右のレールがゾーン1〜10、左のアームがゾーン11・12を受け持ちます。人手は1年生5人で全員初心者なので、難しい機構は避け、上下と横はラックとピニオン（先輩の機体と同じ）にしました。<span class="src">（出典：チームの引き継ぎ README、11/17 決定）</span></p>
+<p>傾きは、持ったボトルを水平から下向きへ振るために付けます。ロールは、倒れたボトルが共通ゾーンを横切る向きにも寝られるため、爪の向きを変えるために付けます。爪は板で挟み、胴もサイコロも同じ爪で扱います。<span class="src">（出典：Vault 50 の実測、11/2）</span></p>
+<h3>捨てた案</h3>
+<div class="grid">
+<div class="card"><span class="tag bad">捨てた</span><b>吊るフォーク</b><p>首のつばに掛けると揺れる。数mmの位置合わせがきつい。<span class="src">Vault 19</span></p></div>
+<div class="card"><span class="tag bad">捨てた</span><b>関節5つのクレーン</b><p>1本ずつで、6本に十数秒かかる見込み。<span class="src">Vault 19</span></p></div>
+<div class="card"><span class="tag bad">捨てた</span><b>旋回する円筒座標型</b><p>旋回のモーターと内歯のリングが要る。<span class="src">Vault 47・48</span></p></div>
+<div class="card"><span class="tag bad">捨てた</span><b>送りねじ・ベルト・エア</b><p>遅い、張りの調整が要る、止まる位置が両端だけ。<span class="src">Vault 48</span></p></div>
+</div>
+<div class="note bad">作戦がノートどうしで変わっています。Vault 66（11/15）は「レールは要らない可能性、ちりとりを使う」、チームの引き継ぎ（12/4）は「右レール＋左アーム、ちりとりは今は無し」です。このページは引き継ぎの「今の構成」に従いました。Vault 19 の勝率は10月の旧案の見積もりで、使っていません。</div>
+<details><summary>ルールの前提（出典つき）</summary>
+<p>ボトルは水が150g、機体は20kg以下、開始時700mmの立方体、競技中1000mmの立方体。共通ゾーンは1〜12の12個で、桜のボトルが接地していれば1本30点。<span class="src">（出典：競技課題 v1.0.1、Vault 66 の転記。点数は原文未確認）</span></p>
+</details>
 
-<h2>アクチュエーター</h2>
-<section>
+<h2>4　動かす仕組み</h2>
+<div class="diagram">
+<svg viewBox="0 0 470 350" role="img" aria-labelledby="flow-t">
+<title id="flow-t">力の流れの模式図。上下と横はモーターから減速機、ピニオン、ラック、動く管へ。傾きはサーボから歯車、手首へ。ロールはサーボから直結。爪はサーボからピニオン、板へ</title>
+<defs><marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+<text x="4" y="16" class="sub">上下・横（同じ組み合わせ）</text>
+<g class="b"><rect x="4" y="24" width="76" height="46" class="box"/><rect x="108" y="24" width="76" height="46" class="box"/><rect x="212" y="24" width="76" height="46" class="box"/><rect x="316" y="24" width="64" height="46" class="box"/><rect x="408" y="24" width="60" height="46" class="fillh"/></g>
+<text x="42" y="44" text-anchor="middle">モーター</text><text x="42" y="62" text-anchor="middle" class="sub">RS-385</text>
+<text x="146" y="44" text-anchor="middle">減速機</text><text x="146" y="62" text-anchor="middle" class="sub">IG-32</text>
+<text x="250" y="52" text-anchor="middle">ピニオン</text>
+<text x="348" y="52" text-anchor="middle">ラック</text>
+<text x="438" y="44" text-anchor="middle">動く</text><text x="438" y="62" text-anchor="middle">管</text>
+<line x1="80" y1="47" x2="108" y2="47" class="acc" marker-end="url(#ah3)"/><line x1="184" y1="47" x2="212" y2="47" class="acc" marker-end="url(#ah3)"/><line x1="288" y1="47" x2="316" y2="47" class="acc" marker-end="url(#ah3)"/><line x1="380" y1="47" x2="408" y2="47" class="acc" marker-end="url(#ah3)"/>
+<text x="4" y="106" class="sub">傾き</text>
+<rect x="4" y="114" width="76" height="46" class="box"/><rect x="108" y="114" width="104" height="46" class="box"/><rect x="240" y="114" width="76" height="46" class="fillh"/>
+<text x="42" y="134" text-anchor="middle">サーボ</text><text x="42" y="152" text-anchor="middle" class="sub">STS3215</text>
+<text x="160" y="134" text-anchor="middle">歯車1段</text><text x="160" y="152" text-anchor="middle" class="sub">14T→42T</text>
+<text x="278" y="142" text-anchor="middle">手首</text>
+<line x1="80" y1="137" x2="108" y2="137" class="acc" marker-end="url(#ah3)"/><line x1="212" y1="137" x2="240" y2="137" class="acc" marker-end="url(#ah3)"/>
+<text x="4" y="196" class="sub">ロール</text>
+<rect x="4" y="204" width="76" height="46" class="box"/><rect x="108" y="204" width="76" height="46" class="box"/><rect x="212" y="204" width="104" height="46" class="fillh"/>
+<text x="42" y="224" text-anchor="middle">サーボ</text><text x="42" y="242" text-anchor="middle" class="sub">STS3215</text>
+<text x="146" y="232" text-anchor="middle">直結</text>
+<text x="264" y="232" text-anchor="middle">爪の向き</text>
+<line x1="80" y1="227" x2="108" y2="227" class="acc" marker-end="url(#ah3)"/><line x1="184" y1="227" x2="212" y2="227" class="acc" marker-end="url(#ah3)"/>
+<text x="4" y="286" class="sub">爪の開閉</text>
+<rect x="4" y="294" width="76" height="46" class="box"/><rect x="108" y="294" width="76" height="46" class="box"/><rect x="212" y="294" width="104" height="46" class="box"/><rect x="344" y="294" width="56" height="46" class="fillh"/>
+<text x="42" y="314" text-anchor="middle">サーボ</text><text x="42" y="332" text-anchor="middle" class="sub">STS3215</text>
+<text x="146" y="322" text-anchor="middle">ピニオン</text>
+<text x="264" y="312" text-anchor="middle">ラックを兼ねた</text><text x="264" y="332" text-anchor="middle">爪の板</text>
+<text x="372" y="322" text-anchor="middle">爪</text>
+<line x1="80" y1="317" x2="108" y2="317" class="acc" marker-end="url(#ah3)"/><line x1="184" y1="317" x2="212" y2="317" class="acc" marker-end="url(#ah3)"/><line x1="316" y1="317" x2="344" y2="317" class="acc" marker-end="url(#ah3)"/>
+</svg>
+</div>
+<div class="axis">
+<div class="card"><h3>横</h3><dl><dt>動かす</dt><dd>RS-385＋IG-32</dd><dt>範囲</dt><dd>0〜138mm</dd></dl></div>
+<div class="card"><h3>上下</h3><dl><dt>動かす</dt><dd>RS-385＋IG-32（1:100 仮）</dd><dt>範囲</dt><dd>321.5mm</dd></dl></div>
+<div class="card"><h3>傾き</h3><dl><dt>動かす</dt><dd>STS3215＋歯車比3</dd><dt>範囲</dt><dd>−90〜＋10度</dd></dl></div>
+<div class="card"><h3>ロール</h3><dl><dt>動かす</dt><dd>STS3215（直結）</dd><dt>範囲</dt><dd>±180度</dd></dl></div>
+<div class="card"><h3>爪</h3><dl><dt>動かす</dt><dd>STS3215＋ピニオン</dd><dt>範囲</dt><dd>片側0〜84mm</dd></dl></div>
+</div>
+<p><span class="tag q">相談</span><span class="tag warn">未確認</span>横と上下のモーターの電圧と減速比は未決です。12Vなら上下は1:100が安全で、24V前提の古い計算は使えません。電源は部室で実物を見て決めます。</p>
+
+<h3>上下の質問</h3>
+<div class="note q"><b>案内ブロックの間隔。</b>2個の間隔は30.2mmで、下に約944g（傾き・ロール・ハンド）が吊られます。振れ止めのローラーを足してこのまま使うか、間隔を広げるか、どちらがよいでしょう。広げると高さが増え、開始時の700に近づきます。<span class="src">（数字は前の版 out61i の記録。ローラー入りの版は動かした検査をしていません）</span></div>
+<div class="note q"><b>減速比。</b>1:100 なら321.5mmを約1.4秒、1:27 なら約0.5秒ですが、保持の電流が停動の約3割になります。先輩の機体はどちらでしたか。1.4秒は競技で遅すぎますか。</div>
+<div class="note q"><b>樹脂ラックの留め方。</b>市販の樹脂ラック（KHK DR2、取付穴なし）を角パイプへ、両面テープとM3x6を3本で留める案です。この本数で足りますか。先輩はどう留めましたか。まだ実物で確かめていません。</div>
+<h3>ロールの質問</h3>
+<div class="note q"><b>ロールの重さ。</b>ロールは約119gで、手首の傾きの負担の約9%です。40g減らしても約0.02N·mなので、重さは爪やハンドの枠のほうが効きます。これ以上軽くする価値はありますか。アルミの頬板で十分でしょうか。<span class="src">（出典：out61k/報告.md、材料A）</span></div>
+
+<details><summary>トルク・余裕・出典の表と、記録の食い違い</summary>
 <div class="tablewrap"><table>
-<tr><th>軸</th><th>モーター</th><th>減速</th><th>動く範囲</th><th>必要トルクと余裕</th><th>状態</th><th>出典</th></tr>
-<tr><td>上下</td><td>RS-385PH-2465（12V）＋IG-32</td><td>1:100（仮）</td><td>321.5mm</td><td>保持0.37N·m。減速機の定格0.98の38%。加速込みで57%。電源は未決</td><td><span class="tag q">相談</span><span class="tag warn">未確認</span></td><td class="src">材料C（計算の写し）</td></tr>
-<tr><td>横</td><td>同上</td><td>1:100 か 1:27</td><td>0〜138mm</td><td>水平で保持不要。停動の約3.5%。138mmは約0.6秒</td><td><span class="tag warn">未確認</span></td><td class="src">材料C</td></tr>
-<tr><td>傾き</td><td>STS3215</td><td>歯車1段 14T→42T（比3）</td><td>−90〜＋10度</td><td>150gを水平に持ってサーボ軸0.52〜0.61N·m。停動の18〜21%</td><td><span class="tag warn">未確認</span></td><td class="src">材料A（重さと傾きトルク 11/22）</td></tr>
-<tr><td>ロール</td><td>STS3215</td><td>直結</td><td>±180度</td><td>曲げ0.79N·m（150g）。サーボの負担は150gで出し直していない</td><td><span class="tag warn">未確認</span></td><td class="src">材料A</td></tr>
-<tr><td>爪</td><td>STS3215</td><td>ピニオンr20でラックを兼ねた板を動かす</td><td>片側0〜84mm</td><td>片側14N、保持0.56N·m。挟む力は停動で約107N</td><td><span class="tag warn">未確認</span></td><td class="src">材料A</td></tr>
+<tr><th>軸</th><th>モーター・減速</th><th>必要トルクと余裕</th><th>状態</th><th>出典</th></tr>
+<tr><td>上下</td><td>RS-385PH-2465（12V）＋IG-32、1:100（仮）</td><td>保持0.37N·m。減速機の定格0.98の38%。加速込みで57%</td><td><span class="tag q">相談</span><span class="tag warn">未確認</span></td><td class="src">材料C（計算の写し）</td></tr>
+<tr><td>横</td><td>同上、1:100 か 1:27</td><td>水平で保持不要。停動の約3.5%。138mmは約0.6秒</td><td><span class="tag warn">未確認</span></td><td class="src">材料C</td></tr>
+<tr><td>傾き</td><td>STS3215、14T→42T（比3）</td><td>150gを水平に持ってサーボ軸0.52〜0.61N·m。停動の18〜21%</td><td><span class="tag warn">未確認</span></td><td class="src">材料A（11/22）</td></tr>
+<tr><td>ロール</td><td>STS3215、直結</td><td>曲げ0.79N·m（150g）。サーボの負担は150gで出し直していない</td><td><span class="tag warn">未確認</span></td><td class="src">材料A</td></tr>
+<tr><td>爪</td><td>STS3215、ピニオンr20</td><td>片側14N、保持0.56N·m。停動で約107N</td><td><span class="tag warn">未確認</span></td><td class="src">材料A</td></tr>
 </table></div>
 <div class="note warn">この表の数字は材料のメモ（arm-show/material）からの写しで、元のカタログとCADの報告は自分では開いていません。そのため「済」は付けていません。</div>
-<div class="note q">上下と横のモーターは、電圧と減速比がまだ決まっていません。12V だと上下は1:100が安全、24V 前提の古い計算は使えません。電源は部室で実物を見て決めます。</div>
 <div class="note bad">モーターの記録が食い違っています。Vault 47 の計算は24Vの別型番（16140）前提で、11/18 以降は12Vの MS-385PH 相当です。IG-32 の実比も、写真は1/27と1:100の両方があります。マブチ公式カタログの値は MS-385PH-2465（1:100、12V、無負荷80rpm、停動3.77N·m）で、裸のモーターの公式値は見つかっていません。</div>
 <div class="note bad">1:100 の停動3.77N·m は、IG-32 の瞬時最大2.94N·m を超えます。突き当てに当てて止めないよう、電流の制限が要ります。</div>
-</section>
+</details>
 
-<h2>部分ごとのページ</h2>
+<h2>5　部分ごとのページ</h2>
 <div class="grid">
-<div class="card"><h3>ハンド</h3><p>板で挟む爪、枠、棒のホルダー。</p><a class="go" href="hand.html">ハンドへ →</a></div>
-<div class="card"><h3>ロール</h3><p>爪をボトルの向きに合わせる回転。</p><a class="go" href="roll.html">ロールへ →</a></div>
-<div class="card"><h3>傾き</h3><p>手首を下へ振る。歯車比3。</p><a class="go" href="tilt.html">傾きへ →</a></div>
-<div class="card"><h3>上下</h3><p>ラックピニオンで321.5mm動かす。</p><a class="go" href="updown.html">上下へ →</a></div>
-<div class="card"><h3>横</h3><p>138mmだけ前へ伸ばす。</p><a class="go" href="side.html">横へ →</a></div>
-<div class="card"><h3>台</h3><p>アーム全体の土台と柱。</p><a class="go" href="base.html">台へ →</a></div>
-<div class="card"><h3>先輩の機体</h3><p>参考にした先輩のラックピニオン。</p><a class="go" href="senpai.html">先輩の機体へ →</a></div>
+<div class="card"><h3>ハンド</h3><img src="../img/arm/claw72_C1c_oblique.png" alt="爪 C1c を斜めから見た図"><p>板で挟む爪、枠、棒のホルダー。</p><p class="cap">図は72番の部品単位</p><a class="go" href="hand.html">ハンドへ →</a></div>
+<div class="card"><h3>ロール</h3><img src="../img/arm/roll72_R1b_oblique.png" alt="ロール R1b を斜めから見た図"><p>爪をボトルの向きに合わせる回転。</p><p class="cap">図は72番の部品単位</p><a class="go" href="roll.html">ロールへ →</a></div>
+<div class="card"><h3>傾き</h3><img src="../img/arm/tilt63_side.png" alt="傾きの横から見た図"><p>手首を下へ振る。歯車比3。</p><p class="cap">図は古い版 63番</p><a class="go" href="tilt.html">傾きへ →</a></div>
+<div class="card"><h3>上下</h3><img src="../img/arm/B_drive55_lift_start.png" alt="上下の駆動部の断面図"><p>ラックピニオンで321.5mm動かす。</p><p class="cap">図は古い版 47番</p><a class="go" href="updown.html">上下へ →</a></div>
+<div class="card"><h3>横</h3><img src="../img/arm/B_side48_dy0_side.png" alt="横の駆動部を横から見た図"><p>138mmだけ前へ伸ばす。</p><p class="cap">図は古い版 48番</p><a class="go" href="side.html">横へ →</a></div>
+<div class="card"><h3>台</h3><img src="../img/arm/B_mount74_riser.png" alt="台の持ち上げブロック"><p>アーム全体の土台と柱。</p><p class="cap">図は74番</p><a class="go" href="base.html">台へ →</a></div>
+<div class="card"><h3>先輩の機体</h3><img src="../img/arm/B_senpai_rack_side.png" alt="先輩の機体のラックを横から見た図"><p>参考にした先輩のラックピニオン。</p><p class="cap">図は先輩のCAD</p><a class="go" href="senpai.html">先輩の機体へ →</a></div>
 </div>
 
-<h2>怪しい点</h2>
-<div class="risk">
-  <h3><span class="tag bad">怪しい</span>電源の電圧と減速比が決まっていない</h3>
-  <dl>
-    <dt>何が心配か</dt><dd>12Vか24Vか、12Vを2個で直列か並列かが未定です。計算が変わり、上下の速さと保持の電流に効きます。</dd>
-    <dt>いまの考え</dt><dd>上下は1:100で仮に置き、電圧は部室で実物を見て決めます。ドライバーは停動電流5A以上か、電流制限つきを選びます。</dd>
-    <dt>聞きたいこと</dt><dd>上下は1:100と1:27のどちらにしますか。1:27は速い（0.5秒）が、保持が停動の約3割です。</dd>
-  </dl>
-</div>
-<div class="risk">
-  <h3><span class="tag bad">怪しい</span>上下の案内ブロックの間隔が30mmで揺れる</h3>
-  <dl>
-    <dt>何が心配か</dt><dd>案内ブロックは2個で中心間30.2mmです。下に約944g（傾き・ロール・ハンド）が吊られ、てこが9〜20倍になります。数字はひとつ前の版 out61i の記録です。</dd>
-    <dt>いまの考え</dt><dd>上下の振れ止めのローラーと止めピンを足した版を入れてあります。支える長さは30.1mmから51.5mmになる見込みですが、動かした検査はしていません。</dd>
-    <dt>聞きたいこと</dt><dd>このローラーで足りますか。間隔を広げるほうがよいですか。</dd>
-  </dl>
-</div>
-<div class="risk">
-  <h3><span class="tag bad">怪しい</span>ロールが約119gで重い</h3>
-  <dl>
-    <dt>何が心配か</dt><dd>ロールは部品の合計で約119.5g（つまり）、目安で約103.0gです。印刷が約62.5gとアルミが約57.0gです。</dd>
-    <dt>いまの考え</dt><dd>ロールの重さが傾きの負担に効くのは約9%だけです。40g減らしても約0.02N·mです。重さは爪やハンドの枠のほうが効きます。</dd>
-    <dt>聞きたいこと</dt><dd>ロールをこれ以上軽くする価値はありますか。</dd>
-  </dl>
-  <p class="src">出典：R/61_アーム統合_修正版/out61k/報告.md（重さ）、材料A（9%）</p>
-</div>
+<h2>6　残りの怪しい所</h2>
+<p>ここまでの質問で扱わなかったものです。</p>
 <div class="risk">
   <h3><span class="tag warn">未確認</span>ねじの頭の座ぐりに工具が入るか</h3>
   <dl>
-    <dt>何が心配か</dt><dd>ロールのアルミの頬板のボルトの頭の座ぐりが、42Tの歯車の円板の側に来ました。重なりの検査は0ですが、ボルトを回す工具が入るかは見ていません。</dd>
-    <dt>いまの考え</dt><dd>形を目で見て確かめます。入らなければ向きか頭の形を変えます。</dd>
+    <dt>何が心配か</dt><dd>ロールの頬板のボルトの頭の座ぐりが、42Tの歯車の円板の側に来ました。重なり検査は0ですが、工具が入るかは見ていません。</dd>
+    <dt>いまの考え</dt><dd>形を目で見て確かめ、入らなければ向きか頭の形を変えます。</dd>
     <dt>聞きたいこと</dt><dd>この狭さなら、どんな工具で締めますか。</dd>
   </dl>
   <p class="src">出典：out61k/報告.md の未確認の節</p>
@@ -133,72 +187,47 @@
 <div class="risk">
   <h3><span class="tag bad">怪しい</span>強度は手計算だけ</h3>
   <dl>
-    <dt>何が心配か</dt><dd>強度の計算の多くは手計算です。有限要素の解析は、ひとつ前の枠の形（x向き 安全率1.74）だけです。強度の荷重は、1L満水の古い前提で出した数字が残っています。</dd>
+    <dt>何が心配か</dt><dd>有限要素の解析は、ひとつ前の枠の形（x向き 安全率1.74）だけです。強度の荷重には、1L満水の古い前提の数字が残っています。</dd>
     <dt>いまの考え</dt><dd>150gでは傾き軸が1.49〜1.74N·m（1L前提は3.61N·m）なので、古い数字は丈夫すぎる側です。出し直しは一部だけです。</dd>
     <dt>聞きたいこと</dt><dd>特に先に確かめるべき部品はどれでしょう。</dd>
   </dl>
 </div>
 <div class="risk">
-  <h3><span class="tag bad">怪しい</span>開始時の高さの余裕が少ない</h3>
+  <h3><span class="tag bad">怪しい</span>右レールと橋の重なり</h3>
   <dl>
-    <dt>何が心配か</dt><dd>start の上端は705.2mmで、700を超えます。上下を8mm下げて697.2mmにします。機体の高さを決めているのはレール側の出し口で698.7mm、余りは1.3mmです。</dd>
-    <dt>いまの考え</dt><dd>下げる量8mmは、6mmだと余り0.8mmで薄いため決めました。下の止めまでの余りは確かめていません。床の姿勢ではもっと下がるので範囲内のはずです。</dd>
-    <dt>聞きたいこと</dt><dd>700以内の測り方は、外接箱でよいですか。</dd>
-  </dl>
-  <p class="src">出典：R/75_配置図_案5b/報告.md、out61k/check61_start.json</p>
-</div>
-<div class="risk">
-  <h3><span class="tag bad">怪しい</span>配置図5bで手先が左前の車輪と重なる。レールと橋の問題もある</h3>
-  <dl>
-    <dt>何が心配か</dt><dd>手先が左前の車輪と平面で重なります。車輪の上へ上げると上端が806.2mmで、700を106.2mm超えます。右のレール帯が橋（高さ142〜158mm）と重なり、前へ出すとき低い端が後ろの橋を横切ります。</dd>
-    <dt>いまの考え</dt><dd>手先を右へ138mmずらすと車輪から10mm離れ、出し口との間は282mmです。ゾーンの置ける幅の範囲に収まる計算です。橋は動かすか短くするかを、まだ決めていません。</dd>
+    <dt>何が心配か</dt><dd>右のレール帯が橋（高さ142〜158mm）と重なり、前へ出すとき低い端が後ろの橋を横切ります。</dd>
+    <dt>いまの考え</dt><dd>橋は動かすか短くするかを、まだ決めていません。</dd>
     <dt>聞きたいこと</dt><dd>橋をどうしますか。位置は±125mmと±160mmのどちらが実際ですか。</dd>
   </dl>
   <figure><img src="../img/machine/layout_5b.png" alt="配置図 案5b"><figcaption>配置図 案5b（12/4）。外接箱で見ている。まだ採用は決めていない</figcaption></figure>
   <p class="src">出典：R/75_配置図_案5b/報告.md</p>
 </div>
-<div class="risk">
-  <h3><span class="tag warn">未確認</span>樹脂ラックにねじが留まるか</h3>
-  <dl>
-    <dt>何が心配か</dt><dd>上下のラックは市販の樹脂（KHK DR2、取付穴なし）から370mmを切って使います。角パイプへ両面テープとM3x6を3本で留めます。樹脂にねじが効くか、位置がずれないかが未確認です。</dd>
-    <dt>いまの考え</dt><dd>留め方は部室で測る5項目のひとつです。実物で確かめます。</dd>
-    <dt>聞きたいこと</dt><dd>先輩のラックはどう留めてありましたか。</dd>
-  </dl>
-</div>
-
-<h2>全体の数字</h2>
-<section>
+<details><summary>ほかの姿勢ごとの検査の数字</summary>
 <div class="tablewrap"><table>
-<tr><th>姿勢</th><th>部品数</th><th>外形 x・y・z の範囲 mm</th><th>重なり（1mm3超え）</th><th>浮き</th><th>相手無しねじ</th><th>二重</th><th>状態</th></tr>
-<tr><td>start</td><td>534</td><td>x±127.9　y −118.0〜432.2　z 14.0〜705.2</td><td>5</td><td>2</td><td>0</td><td>0</td><td><span class="tag ok">済</span></td></tr>
-<tr><td>floor_1L</td><td>535</td><td>x±127.9　y 8.7〜736.8　z −18.4〜547.2</td><td>5</td><td>2</td><td>0</td><td>0</td><td><span class="tag ok">済</span></td></tr>
-<tr><td>tilt_m45</td><td>534</td><td>x±138.2　y −49.0〜610.7　z 52.3〜705.2</td><td>5</td><td>0</td><td>0</td><td>0</td><td><span class="tag ok">済</span></td></tr>
-<tr><td>dice</td><td>535</td><td>x±127.9　y 8.7〜779.0　z 42.0〜553.2</td><td>5</td><td>2</td><td>0</td><td>0</td><td><span class="tag ok">済</span></td></tr>
+<tr><th>姿勢</th><th>部品数</th><th>重なり（1mm3超え）</th><th>浮き</th><th>相手無しねじ</th><th>二重</th><th>状態</th></tr>
+<tr><td>start</td><td>534</td><td>5</td><td>2</td><td>0</td><td>0</td><td><span class="tag ok">済</span></td></tr>
+<tr><td>floor_1L</td><td>535</td><td>5</td><td>2</td><td>0</td><td>0</td><td><span class="tag ok">済</span></td></tr>
+<tr><td>tilt_m45</td><td>534</td><td>5</td><td>0</td><td>0</td><td>0</td><td><span class="tag ok">済</span></td></tr>
+<tr><td>dice</td><td>535</td><td>5</td><td>2</td><td>0</td><td>0</td><td><span class="tag ok">済</span></td></tr>
 </table></div>
-<p class="src">出典：R/61_アーム統合_修正版/out61k/check61_*.json と報告.md を開いて確かめた。</p>
+<p class="src">出典：R/61_アーム統合_修正版/out61k/check61_*.json と報告.md を開いて確かめた。start の外形は z 14.0〜705.2（上端が700を超える分は上下を8mm下げて入れる）。</p>
 <ul>
-<li>重なり5件はどの姿勢も既知の組で、上下のピニオンとラック・エンコーダー歯車、横のピニオンとミニ歯車・ラックなど、歯のかみ合いが主です。数字は姿勢ごとに少し動きます。</li>
-<li>浮き2件は棒ホルダーの端の0.1mmのすき間で、設計どおりです。tilt_m45 は0です。</li>
-<li>ハンドと傾きの境目の重なりは4姿勢とも0です。<span class="src">（出典：out61k/報告.md）</span></li>
+<li>重なり5件は歯のかみ合いが主で、どの姿勢も既知の組です。浮き2件は棒ホルダー端の0.1mmの設計すき間です。ハンドと傾きの境目は4姿勢とも0です。</li>
+<li>アーム全体の重さは約3.5kg（仮の値を含む、ひとつ前の版 out61j の記録）。<span class="tag warn">未確認</span></li>
+<li>ロールの重さ 119.46g／目安102.99g。<span class="tag ok">済</span><span class="src">out61k/報告.md</span></li>
+<li>配置図 案5b（外接箱）：開始 幅657・奥行648.7・高さ698.7、試合中 657・992・705.2。<span class="tag ok">済</span><span class="src">R/75_配置図_案5b/報告.md</span></li>
 </ul>
-<div class="tablewrap"><table>
-<tr><th>項目</th><th>値</th><th>状態</th><th>出典</th></tr>
-<tr><td>アーム全体の重さ</td><td>約3.5kg（仮の値を含む）</td><td><span class="tag warn">未確認</span></td><td class="src">引き継ぎ README（ひとつ前の版 out61j の記録）</td></tr>
-<tr><td>ロールの重さ（つまり／目安）</td><td>119.46g／102.99g</td><td><span class="tag ok">済</span></td><td class="src">out61k/報告.md</td></tr>
-<tr><td>ハンドの印刷（合計）</td><td>約14時間57分、407.9g（23種36個）</td><td><span class="tag ok">済</span></td><td class="src">R/72_ハンド作り直し_1120/_work/slice_1122/報告.md（ハンドのみ。ロールは頬板の左右を入れ替える前の R1b で数えた値）</td></tr>
-<tr><td>配置図 案5b（外接箱）</td><td>開始 幅657・奥行648.7・高さ698.7、試合中 657・992・705.2</td><td><span class="tag ok">済</span></td><td class="src">R/75_配置図_案5b/報告.md</td></tr>
-</table></div>
-</section>
+</details>
 
-<h2>作る段取りと未確認</h2>
-<section>
+<h2>7　作る段取りと未確認</h2>
+<details><summary>印刷・加工・部室での実測、決定事項</summary>
 <ul>
-<li><b>印刷。</b>ハンドの部品で約15時間・約408g。ハンド以外（上下・横の付属、台の部品）の印刷の時間は集計していません。試し刷りが要るのは棒ホルダー H1b の本体の片持ちの溝です。スライサーが警告を出しました。</li>
-<li><b>アルミの加工。</b>板は部室にある厚さ2・3・5mmだけを使います。ロールの頬板Pはアルミ（約53.7g）、傾きの42T歯車は7075の板をNCで削る想定です。切断表とねじ表（製作パック）は、記録の上では未作成です。</li>
-<li><b>部室で測る5項目。</b>STSの穴の深さ、IG-32の減速比、385の電圧、12Vを2個で直列か並列か、ラックの留め方。決めるのはこれを測ってからです。<span class="src">（出典：チームの引き継ぎ README）</span></li>
+<li><b>印刷。</b>ハンドの部品で約15時間・約408g（23種36個）。ハンド以外の印刷時間は集計していません。試し刷りが要るのは棒ホルダー H1b の片持ちの溝です。<span class="src">（出典：R/72_ハンド作り直し_1120/_work/slice_1122/報告.md）</span></li>
+<li><b>アルミの加工。</b>板は部室にある厚さ2・3・5mmだけを使います。ロールの頬板Pはアルミ（約53.7g）、傾きの42T歯車は7075の板をNCで削る想定です。切断表とねじ表は記録の上では未作成です。</li>
+<li><b>部室で測る5項目。</b>STSの穴の深さ、IG-32の減速比、385の電圧、12Vを2個で直列か並列か、ラックの留め方。<span class="src">（出典：チームの引き継ぎ README）</span></li>
 </ul>
 <div class="note warn">印刷・アルミ加工・部室での実測は、まだ始まっていません。実物の進みは本人に未確認です。CADの検査は4姿勢の外形と重なりまでで、強度の計算のやり直しと、立体の目視はまだです。</div>
 <div class="note ok">12/4 の決定：ロールの位置決めピンは案B（頬板の左右を入れ替え、ピンのある側をアルミにする）。爪はC1c、ロールはR1bで固める。電源の電圧は部室で見て決めるまで、上下は1:100。</div>
-</section>
+</details>
 </body>
 </html>

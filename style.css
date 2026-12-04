@@ -75,3 +75,27 @@ ol li,ul li{margin:4px 0}
   .risk dd{margin-bottom:6px}
   table{font-size:.85em}
 }
+
+/* 図が主役のページ用（arm/index.html の見本から。足しただけで、上のクラスは変えていない） */
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 14px;margin:12px 0}
+details>summary{cursor:pointer;font-weight:bold;padding:4px 0}
+details[open]>summary{margin-bottom:6px}
+.fig-big img{width:100%}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;margin:10px 0}
+.diagram svg{display:block;width:100%;height:auto;max-height:480px}
+.diagram text{fill:var(--ink);font-family:inherit;font-size:15px}
+.diagram .sub{fill:var(--sub);font-size:13px}
+.diagram .box{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.diagram .fillh{fill:var(--head);stroke:var(--ink);stroke-width:2}
+.diagram .ln{stroke:var(--ink);stroke-width:3;fill:none}
+.diagram .acc{stroke:var(--accent);stroke-width:4;fill:none}
+.diagram .dash{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:7 5;fill:none}
+.diagram .mark{fill:var(--accent)}
+.card img{display:block;width:100%;max-height:220px;object-fit:contain;margin:4px 0}
+.card .cap{font-size:.85em;color:var(--sub);margin:2px 0}
+.axis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.axis .card h3{margin:0 0 4px}
+.axis dl{margin:0;display:grid;grid-template-columns:4.5em 1fr;gap:2px 8px;font-size:.95em}
+.axis dt{color:var(--sub)}
+.axis dd{margin:0}
+.chip{display:inline-block;border:1.5px solid var(--ink);border-radius:4px;padding:0 8px;margin:2px 4px 2px 0;font-size:.9em}
