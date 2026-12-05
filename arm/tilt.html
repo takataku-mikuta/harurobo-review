@@ -13,40 +13,60 @@
 <p class="updated">最終更新 2026-12-05　対象の版 out61k</p>
 <p class="lead">手首を前に倒す所です。範囲は -90〜+10°。サーボ STS3215 の力を、歯車14Tから42Tへ伝えます（比3）。</p>
 
-<h2>先輩に聞きたいこと</h2>
-<div class="note q">傾きは、サーボ STS3215 から小さい歯車14Tと大きい歯車42T（比3）で下のロールとハンドを回します。150gの水を水平に持つ想定では、サーボ軸の負担は停動の18〜21%です。ハンドが何かに当たって止まるまで押す場面を、トルク上限（停動の35%）で守る考えで足りるでしょうか。別の守り方があれば教えてください。</div><div class="note q">歯車は A7075 の板をCNCで切る前提で、14T は歯の谷にホーンのねじ穴が出ます。歯元の壁が薄い所（0.2〜0.6mm）は、この作りで大丈夫でしょうか。プリントの歯車のほうがよいでしょうか。</div><div class="note q">電源が切れると手首は落ちます（対策なしと決めてあります）。競技の仕様上、落ちても問題ない、で通りそうでしょうか。</div>
-<div class="note warn">このページの数字のうち、out61k の検査結果と 12/4 の本人決定は原文を開いて確かめました（済）。ほかの数字は 11/22 に作った説明ページからの写しで、原文の照合はこれからです（未確認）。図は古い版 out61i などのもので、図ごとに版を書きました。</div>
-<div class="note ok">out61k の4姿勢（start・floor_1L・tilt_m45・dice）で、傾きまわりも含めて重なりは既知5件のみ、相手無しねじ0、二重0、境目（ハンド×傾き）0。tilt_m45 は浮き0でした。傾き -90・0・+10 は out61k では回していません。<span class="src">（out61k/報告.md、check61_*.json を開いて確認）</span></div>
-<div class="note ok">12/4 の本人決定は傾きには影響しません（ロールの頬板の入れ替えで傾き軸まわりのトルクは変わらず、同じ値です）。<span class="src">（out61k/報告.md「ロールの重さと傾きのトルク」）</span></div>
-<h2>仕組み</h2><section>
-<p>手首を前に倒す所です。範囲は -90〜+10°。サーボ STS3215 から 14T のピニオン、42T のホイール（歯車の大きさの比3.0、中心距離35.05、歯の大きさ1.25）へ伝え、下のロールとハンドを回します。歯車は A7075 の板をCNCで切ります。左右の軸受 688ZZ で軸を両側から支える両持ちです。<span class="src">（00_アームの今の正.md、59・63 README の写し）</span> <span class="tag warn">未確認</span></p>
-<figure><img src="../img/arm/tilt63_oblique.png" alt="傾きユニット斜め"><figcaption>63の傾きユニットを斜めから（古い形：ロールのブロックが箱になる前の版）。青が頬板、紫がロールのブロック、橙が歯車14Tと42T、黄が軸受、黒が STS3215。図の中の題は英語です。</figcaption></figure>
-<figure><img src="../img/arm/tilt63_side.png" alt="傾きユニット横"><figcaption>63の傾きを横から（古い形）。左から L／DL／ブロック／42T＋囲い／P1／STS／P2。</figcaption></figure>
-<figure><img src="../img/arm/A_tilt59_side.png" alt="59の傾き横"><figcaption>59の図（古い形、横から）。大きい歯車42T（青）と小さい歯車14T（赤）、傾き軸 直径8。</figcaption></figure>
-<div class="tablewrap"><table>
-<tr><th>項目</th><th>内容</th><th>状態・出典</th></tr>
-<tr><td>範囲・位置</td><td>-90〜+10°。傾き軸は組立で y325・z269</td><td><span class="tag warn">未確認</span> <span class="src">66_説明.md、00_正.md</span></td></tr>
-<tr><td>構成</td><td>P1（STSを抱える）、L、P2、DL、42T（円板を兼ねる）、ピニオン、アダプタ。板厚は 2/3/5mm。軸 直径8、位置決めピン 直径3×2。連結ボルト M3x50×2</td><td><span class="tag warn">未確認</span> <span class="src">63 README 87〜123行</span></td></tr>
-<tr><td>力の流れ</td><td>支える：手の板 → 上縁のM3x12×8 → 左は L、右は P1 の 688ZZ → 軸 → 枠。回す：STS → 14T → 42T → M3x50×2 → 左の腕 DL。両持ち</td><td><span class="tag warn">未確認</span> <span class="src">63 README 118〜121行</span></td></tr>
-<tr><td>重さ</td><td>傾き部は約322g（STS込み）。傾きから下の合計は約944gで、傾き部だけの重さではありません</td><td><span class="tag warn">未確認</span> <span class="src">63 README 115行、親のレビュー_1122.md 54行</span></td></tr>
-<tr><td>150gでの負担</td><td>サーボ軸 0.52〜0.61N·m（停動 2.94N·m の18〜21%）。衝撃3倍でも 0.74／0.83N·m（25／28%）</td><td><span class="tag warn">未確認</span> <span class="src">72/_work/重さと傾きトルク_1122.md 35〜44行</span></td></tr>
-<tr><td>歯の強さ（旧 3.61N·m の前提）</td><td>14T 25.4MPa／42T 17.7MPa。停動がかかっても A7075 で約8.1倍。歯形係数は一般値で原文未確認</td><td><span class="tag warn">未確認</span> <span class="src">63 README 102〜108行</span></td></tr>
-<tr><td>交換</td><td>STS3215 は14本のねじで（P1 は外さない）。左の腕 DL は M3x50×2 だけ。工具の届きは座標からの推定</td><td><span class="tag warn">未確認</span> <span class="src">63 README 138〜149行</span></td></tr>
-</table></div>
-</section>
-<h2>怪しい点</h2>
+<h2>1　傾きの全体</h2>
+<figure class="fig-big"><img src="../img/arm/tilt63_oblique.png" alt="傾きユニットを斜めから見た図。青が頬板、紫がロールのブロック、橙が歯車、黄が軸受、黒がサーボ"><figcaption>63の傾きユニットを斜めから（古い形：ロールのブロックが箱になる前の版）。青が頬板、紫がロールのブロック、橙が歯車14Tと42T、黄が軸受、黒が STS3215。図の中の題は英語です。</figcaption></figure>
+<div class="note ok">out61k の4姿勢で、傾きまわりも含めて重なりは既知5件のみ、相手無しねじ0、二重0、境目（ハンド×傾き）0。tilt_m45 は浮き0。傾き -90・0・+10 は out61k では回していません。<span class="src">（out61k/報告.md、check61_*.json を開いて確認）</span></div>
+<div class="note ok">モーターは STS3215＋歯車 比3で決定済み（本人決定 11/17〜18）。「傾きも M2006」という古い記録は訂正済み。12/4 のロールの決定は傾きのトルクに影響しません。</div>
+
+<h2>2　傾きの仕事</h2>
+<div class="diagram">
+<svg viewBox="0 0 520 230" role="img" aria-labelledby="tj-t">
+<title id="tj-t">傾きの動き。手首が水平から下向きへ最大90度振れ、上へは10度まで</title>
+<defs><marker id="tah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+<circle cx="150" cy="80" r="8" class="mark"/>
+<text x="165" y="60">傾き軸</text>
+<line x1="150" y1="80" x2="330" y2="80" class="ln"/><text x="338" y="86">水平（0°）</text>
+<line x1="150" y1="80" x2="150" y2="200" class="ln"/><text x="162" y="206">下向き（-90°）</text>
+<line x1="150" y1="80" x2="326" y2="58" class="dash"/><text x="338" y="52">上へ +10°</text>
+<path d="M240 90 Q226 150 160 160" class="acc" marker-end="url(#tah)"/>
+<text x="20" y="22">横から見た模式図</text>
+</svg>
+</div>
+<p>持ったボトルを水平から下向きへ振ります。150gの水を水平に持つとき、サーボ軸の負担は停動の18〜21%です。<span class="tag warn">未確認</span></p>
+
+<h2>3　仕組み</h2>
+<div class="diagram">
+<svg viewBox="0 0 560 150" role="img" aria-labelledby="tf-t">
+<title id="tf-t">力の流れ。サーボから14Tの歯車、42Tの歯車、連結ボルト、左の腕、手首の順。重さは左右の軸受で支える</title>
+<defs><marker id="tah2" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+<rect x="4" y="30" width="100" height="50" class="box"/><text x="54" y="52" text-anchor="middle">サーボ</text><text x="54" y="70" text-anchor="middle">STS3215</text>
+<rect x="144" y="30" width="90" height="50" class="box"/><text x="189" y="60" text-anchor="middle">14T</text>
+<rect x="274" y="30" width="90" height="50" class="box"/><text x="319" y="60" text-anchor="middle">42T</text>
+<rect x="404" y="30" width="150" height="50" class="fillh"/><text x="479" y="52" text-anchor="middle">左の腕 DL</text><text x="479" y="70" text-anchor="middle">手首が回る</text>
+<line x1="104" y1="55" x2="144" y2="55" class="acc" marker-end="url(#tah2)"/><line x1="234" y1="55" x2="274" y2="55" class="acc" marker-end="url(#tah2)"/><line x1="364" y1="55" x2="404" y2="55" class="acc" marker-end="url(#tah2)"/>
+<text x="4" y="115">支える力：手の板 → 左右の軸受 688ZZ → 軸 → 枠（両持ち）</text>
+</svg>
+</div>
+<p>歯車は A7075 の板をCNCで切ります。軸受 688ZZ で左右から支える両持ちです。<span class="src">（00_アームの今の正.md、59・63 README の写し）</span><span class="tag warn">未確認</span></p>
+<figure><img src="../img/arm/tilt63_side.png" alt="傾きユニットを横から見た図"><figcaption>63の傾きを横から（古い形）。左から L／DL／ブロック／42T＋囲い／P1／STS／P2。</figcaption></figure>
+<details class="ai"><summary>質問の候補</summary><ul>
+<li>傾きは、サーボ STS3215 から14Tと42T（比3）で下のロールとハンドを回します。ハンドが何かに当たって止まるまで押す場面を、トルク上限（停動の35%）で守る考えで足りるでしょうか。別の守り方があれば教えてください。</li>
+<li>歯車は A7075 の板をCNCで切る前提で、14T は歯の谷にホーンのねじ穴が出ます。歯元の壁が薄い所（0.2〜0.6mm）は、この作りで大丈夫でしょうか。プリントの歯車のほうがよいでしょうか。</li>
+</ul></details>
+
+<h2>4　怪しい所</h2>
 <div class="risk">
   <h3><span class="tag bad">怪しい</span>サーボが止まるまで押した時</h3>
   <dl>
-    <dt>何が心配か</dt><dd>150gを水平に持つ分には余裕があります。ただしハンドが何かに当たってサーボが停動まで押すと、強度は足りません。今のロール R1e は頬板の片方がアルミなので、頬板を両方印刷にする案より強いですが、歯車・軸受・板の強さは150gで出し直していません。</dd>
-    <dt>いまの考え</dt><dd>トルク上限を停動の35%にする案（傾き軸で3.08N·m）があります。サーボのメモリで設定できますが（出典は Waveshare の表で、Feetech 公式ではありません）、実機ではまだ試していません。衝撃は電流制限や加減速で抑える前提です。</dd>
+    <dt>何が心配か</dt><dd>150gを水平に持つ分には余裕があります。ただしハンドが何かに当たってサーボが停動まで押すと、強度は足りません。歯車・軸受・板の強さは150gで出し直していません。</dd>
+    <dt>いまの考え</dt><dd>トルク上限を停動の35%にする案（傾き軸で3.08N·m）があります。サーボのメモリで設定できますが（出典は Waveshare の表で、Feetech 公式ではありません）、実機ではまだ試していません。</dd>
     <dt>聞きたいこと</dt><dd>この守り方で足りるでしょうか。当たりに行く場面があるなら、機械的な逃げ（クラッチ・ばね）が要るでしょうか。</dd>
   </dl>
 </div>
 <div class="risk">
   <h3><span class="tag bad">怪しい</span>歯車の歯元の壁と寸法</h3>
   <dl>
-    <dt>何が心配か</dt><dd>14T は、M2 の座ぐりと歯の谷の間の壁が 0.2〜0.6mm しかありません。手の板 t3 の曲げ、軸の圧入公差、止め輪の溝、ピン穴のはめあい、L と DL の隙間 0.3mm（加工のずれに敏感と Codex が指摘）も未確認です。</dd>
+    <dt>何が心配か</dt><dd>14T は、M2 の座ぐりと歯の谷の間の壁が 0.2〜0.6mm しかありません。L と DL の隙間 0.3mm（加工のずれに敏感と Codex が指摘）も未確認です。</dd>
     <dt>いまの考え</dt><dd>CNC の前に歯元の壁を確かめます。</dd>
     <dt>聞きたいこと</dt><dd>アルミ歯車の加工で、この薄さは外注に断られる心配がありますか。</dd>
   </dl>
@@ -54,38 +74,40 @@
 <div class="risk">
   <h3><span class="tag bad">怪しい</span>配線と、囲いの干渉</h3>
   <dl>
-    <dt>何が心配か</dt><dd>傾き -90 で線が通るかは未確認です。250mm なら足りる見込みで、3Dには線を描いていません。歯車の囲い（COVER=1）は傾き -45／-90 でロールの箱に当たるので、今は囲いを外して（COVER=0）います。</dd>
+    <dt>何が心配か</dt><dd>傾き -90 で線が通るかは未確認です。歯車の囲い（COVER=1）は傾き -45／-90 でロールの箱に当たるので、今は囲いを外して（COVER=0）います。</dd>
     <dt>いまの考え</dt><dd>囲いが要るなら、取り外せる囲いのほうを変えます。</dd>
     <dt>聞きたいこと</dt><dd>歯車がむき出しのまま競技に出ても大丈夫でしょうか。</dd>
   </dl>
 </div>
-<div class="note warn">+10° の根拠が記録に見つかりません。範囲 -90〜+10° は記録にありますが、なぜ +10° なのかの記述は見つかっていません（検査は +10° でも行われています）。</div>
+<div class="note warn">+10° の根拠が記録に見つかりません（検査は +10° でも行われています）。</div>
+<details class="ai"><summary>質問の候補</summary><ul>
+<li>電源が切れると手首は落ちます（対策なしと決めてあります）。競技の仕様上、落ちても問題ない、で通りそうでしょうか。</li>
+</ul></details>
+
+<details><summary>詳しい数字・記録の食い違い</summary>
+<div class="note warn">out61k の検査結果と 12/4 の本人決定は原文を開いて確かめました（済）。ほかの数字は 11/22 に作った説明ページからの写しで、原文の照合はこれからです（未確認）。図は古い版 out61i などのもので、図ごとに版を書きました。</div>
+<div class="tablewrap"><table>
+<tr><th>項目</th><th>内容</th><th>状態・出典</th></tr>
+<tr><td>範囲・位置</td><td>-90〜+10°。傾き軸は組立で y325・z269</td><td><span class="tag warn">未確認</span> <span class="src">66_説明.md、00_正.md</span></td></tr>
+<tr><td>歯車</td><td>14T のピニオン、42T のホイール（比3.0、中心距離35.05、歯の大きさ1.25）</td><td><span class="tag warn">未確認</span> <span class="src">00_アームの今の正.md、59・63 README</span></td></tr>
+<tr><td>構成</td><td>P1（STSを抱える）、L、P2、DL、42T（円板を兼ねる）、ピニオン、アダプタ。板厚は 2/3/5mm。軸 直径8、位置決めピン 直径3×2。連結ボルト M3x50×2</td><td><span class="tag warn">未確認</span> <span class="src">63 README 87〜123行</span></td></tr>
+<tr><td>力の流れ</td><td>支える：手の板 → 上縁のM3x12×8 → 左は L、右は P1 の 688ZZ → 軸 → 枠。回す：STS → 14T → 42T → M3x50×2 → 左の腕 DL。両持ち</td><td><span class="tag warn">未確認</span> <span class="src">63 README 118〜121行</span></td></tr>
+<tr><td>重さ</td><td>傾き部は約322g（STS込み）。傾きから下の合計は約944gで、傾き部だけの重さではありません</td><td><span class="tag warn">未確認</span> <span class="src">63 README 115行、親のレビュー_1122.md 54行</span></td></tr>
+<tr><td>150gでの負担</td><td>サーボ軸 0.52〜0.61N·m（停動 2.94N·m の18〜21%）。衝撃3倍でも 0.74／0.83N·m（25／28%）</td><td><span class="tag warn">未確認</span> <span class="src">72/_work/重さと傾きトルク_1122.md 35〜44行</span></td></tr>
+<tr><td>歯の強さ（旧 3.61N·m の前提）</td><td>14T 25.4MPa／42T 17.7MPa。停動がかかっても A7075 で約8.1倍。歯形係数は一般値で原文未確認</td><td><span class="tag warn">未確認</span> <span class="src">63 README 102〜108行</span></td></tr>
+<tr><td>交換</td><td>STS3215 は14本のねじで（P1 は外さない）。左の腕 DL は M3x50×2 だけ。工具の届きは座標からの推定</td><td><span class="tag warn">未確認</span> <span class="src">63 README 138〜149行</span></td></tr>
+</table></div>
+<figure><img src="../img/arm/A_tilt59_side.png" alt="59の傾きを横から見た図"><figcaption>59の図（古い形、横から）。大きい歯車42T（青）と小さい歯車14T（赤）、傾き軸 直径8。</figcaption></figure>
 <div class="note warn">速さ：150g での90度の時間は記録がありません。旧い1L前提の 1.55〜1.76秒を、本人が「1.5〜1.8秒でよい」と決めています（11/18）。688ZZ の定格はカタログ値を読めていません。STS3215 の出力軸が受けられる荷重は原文に記載なしです。</div>
 <div class="note warn">図面の食い違いの可能性：44 側の回転中心が z=275 で、傾き軸 z=269 と6mmずれていました。直ったかは記録なし。傾きの実機試験と強度の計算機シミュレーションは未実施です。</div>
-<div class="note ok">モーターは STS3215＋歯車 比3で決定済みです（本人決定 11/17〜18）。「傾きも M2006」という古い記録は訂正済みです。</div>
-<h2>参考にした所</h2><section>
 <ul>
-<li>夏ロボ2026の大人アーム（根元M2006・平歯車2枚）は、本人が「参考」と言って流用候補として複製しました。ただし傾きの設計に使った点は記録がありません。<span class="src">（00_部品データ/夏ロボ2026_流用/README.md）</span></li>
-<li>先輩（春ロボ2026）の機体には、傾きに当たる関節の記載がありません。<span class="src">（S/学び.md）</span></li>
-<li>STS3215／SO-101：両ホーンでモーターを挟む付け方。</li>
+<li>参考：夏ロボ2026の大人アーム（根元M2006・平歯車2枚）は流用候補として複製しましたが、傾きの設計に使った点は記録がありません。先輩（春ロボ2026）の機体には、傾きに当たる関節の記載がありません。<span class="src">（00_部品データ/夏ロボ2026_流用/README.md、S/学び.md）</span></li>
+<li>やめた案：ウォーム・ベルト・扇形1段・2段。59（側板 t12級・約230g×2枚）は63で作り直しました。<span class="src">（00_正.md 30行、49/トルク計算.md 52行、59 README 31行の写し）</span><span class="tag warn">未確認</span></li>
+<li>強み：150gなら傾き軸は停動の18〜21%で余裕（<span class="tag warn">未確認</span>）。両持ち＋歯車を囲う形。ハンド×傾きの境目の検査は4姿勢で0（<span class="tag ok">済</span>）。</li>
+<li>こうしたらいい：歯車・軸受・板の強度を150gで出し直す。トルク上限を停動の35%にして実機で試す。-90／0／+10 も取り直す。爪を60g軽くすると傾き軸で約0.12N·m減り、傾きの負担の8割はハンド自身の重さです。</li>
 </ul>
-<p>やめた案：ウォーム・ベルト・扇形1段・2段（40系、51 の STS 2段など）。トルク計算には「速さがM2006の7〜10倍遅い」とあります。59（側板 t12級・約230g×2枚）は63で作り直しました。<span class="src">（00_正.md 30行、49/トルク計算.md 52行、59 README 31行の写し）</span> <span class="tag warn">未確認</span></p>
-</section>
-<h2>強み</h2>
-<ul>
-<li>150gなら傾き軸は停動の18〜21%で余裕があります。<span class="tag warn">未確認</span></li>
-<li>両持ち（左右の688ZZ）＋歯車を囲う形。Codex のレビューも良いとしています。42枚歯のアルミ t5 にM3を直接切るので、奥にスパナを入れずに済みます。<span class="tag warn">未確認</span></li>
-<li>STS3215 の交換が21本から14本に減り、P1 は外さなくて済みます。<span class="tag warn">未確認</span></li>
-<li>ハンド×傾きの境目の検査は out61k の4姿勢で0です。<span class="tag ok">済</span></li>
-</ul>
-<h2>こうしたらいい</h2>
-<ul>
-<li>歯車・軸受・板の強度を150gで出し直す（言葉だけ。今の数字は1L前提）。</li>
-<li>傾きサーボのトルク上限を停動の35%にする。実機で試してから。</li>
-<li>現行の箱構成で、傾き -90／0／+10 も取り直す（out61k は -45 まで）。</li>
-<li>頬板は軸穴を同じ基準で加工し、管を挟んで締めた状態で軸が手で通り、止め輪を付けられるか見る。</li>
-<li>爪を60g軽くすると傾き軸で約0.12N·m減る。傾きの負担の8割はハンド自身の重さなので、効くのは爪です。</li>
-</ul>
+</details>
 
+<nav class="pager"><a href="roll.html">← ロール</a><a href="index.html">アームの入口</a><a href="updown.html">上下 →</a></nav>
 </body>
 </html>

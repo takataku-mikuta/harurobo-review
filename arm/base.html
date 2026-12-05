@@ -12,23 +12,49 @@
 <h1>台（車体に載る固定部分）</h1>
 <p class="updated">最終更新 2026-12-05　対象の版 out61k</p>
 <p class="lead">横のレールを受ける台座板と、それを支える柱、その下の仮の枠です。車体への付け方はまだ決まっていません。</p>
-
-<h2>先輩に聞きたいこと</h2>
-<div class="note q">アームと水で約4.0kgが前に出て、重心は固定ブロックの約274mm前です。倒れのモーメントは静止で10.9N·m、3倍で32.6N·mです。車体の接地の端がまだ決まっていませんが、先輩の機体（600角）の経験で、この程度の張り出しは倒れずに済むでしょうか。</div><div class="note q">柱が、アルミ板t5の6枚重ね×2（計12枚・約210g）で、かかるのは押す力（±86N程度）だけです。74番の作り直し（印刷ブロック2個＋アルミのカラー4本、約115g）にしてよいでしょうか。もっと簡単な形があれば教えてください。</div>
 <div class="note warn">このページの数字のうち、out61k の検査結果と 12/4 の本人決定は原文を開いて確かめました（済）。ほかの数字は 11/22 に作った説明ページからの写しで、原文の照合はこれからです（未確認）。図は古い版 out61i などのもので、図ごとに版を書きました。</div>
+
+<h2>1　全体の図</h2>
+<figure class="fig-big"><img src="../img/arm/B_mount74_riser.png" alt="74番の柱。印刷ブロック2個とアルミのカラー4本、台の板と台座板つき"><figcaption>74番の柱の作り直し：印刷ブロック2個とアルミのカラー4本（台の板・台座板つき）。out61k に組み込み済み。</figcaption></figure>
+<p>横のレールを受ける台座板、それを支える柱、その下の仮の枠（台の板B1・B2と角管C1・C2）です。下の枠は仮です。<span class="src">（60・69 README の写し）</span> <span class="tag warn">未確認</span></p>
 <div class="note ok">74番の柱の作り直し（印刷ブロック2個とアルミのカラー4本）は out61k の1台に組み込み済みで（MOUNT74=1）、4姿勢の検査で重なり既知5件のみ・相手無しねじ0・二重0です。カラーが部室にあるかは確かめていません。<span class="src">（出典：out61k/報告.md、check61_*.json を開いて確認）</span></div>
+
+<h2>2　仕事・動き</h2>
+<p>台は動かず、アームと水の重さを車体へ渡します。アームと水で約4.0kgが前に出ます。</p>
 <div class="note ok">配置図 案5b（外接箱）：開始時 幅657・奥行648.7・高さ698.7 で3つとも700以内、試合中 657・992・705.2 で1000以内。ただし手先は車輪の上へ逃がせず、レール帯が橋と重なるなどの新しい問題があり、採否は本人が決めます。<span class="src">（出典：R/75_配置図_案5b/報告.md を開いて確認）</span></div>
-<h2>仕組み</h2><section>
-<p>横のレールを受ける台座板と、それを支える柱、その下の仮の枠（台の板B1・B2と角管C1・C2）です。車体への付け方はまだ決まっていないので、下の枠は仮です。<span class="src">（60・69 README の写し）</span> <span class="tag warn">未確認</span></p>
+<div class="note ok">大きさの決まり：700mm立方は競技開始の時だけ（競技中は1000mm）。本人決定 11/18。<span class="tag ok">済</span> <span class="src">作業台/仕事/春ロボ/README.md</span></div>
+
+<h2>3　仕組み</h2>
+<div class="diagram">
+<svg viewBox="0 0 420 240" role="img" aria-labelledby="bf-t">
+<title id="bf-t">台にかかる荷重の流れの横から見た模式図。前に出た荷重が固定ブロックの前約274mmにあり、柱と枠を通って車体に伝わる</title>
+<defs><marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+<rect x="30" y="196" width="250" height="20" class="fillh"/><text x="155" y="232" text-anchor="middle">下の枠（仮）</text>
+<rect x="60" y="150" width="40" height="46" class="box"/><rect x="150" y="150" width="40" height="46" class="box"/><text x="125" y="176" text-anchor="middle">柱</text>
+<rect x="40" y="130" width="230" height="20" class="fillh"/><text x="155" y="124" text-anchor="middle">台座板（固定ブロックの位置から測る）</text>
+<line x1="130" y1="56" x2="380" y2="56" class="dash"/><text x="255" y="48" text-anchor="middle">約274mm</text>
+<line x1="380" y1="66" x2="380" y2="116" class="acc" marker-end="url(#ahb)"/>
+<text x="372" y="140" text-anchor="end">荷重約4.0kg</text>
+</svg>
+</div>
+<p>固定ブロックの約274mm前に重心があり、倒れのモーメントは静止で10.9N·m、3倍で32.6N·mです。柱にかかるのは押す力だけです（±86N程度）。<span class="tag warn">未確認</span></p>
+<details class="ai"><summary>質問の候補</summary><ul><li>アームと水で約4.0kgが前に出て、重心は固定ブロックの約274mm前です。車体の接地の端がまだ決まっていませんが、先輩の機体（600角）の経験で、この程度の張り出しは倒れずに済むでしょうか。</li><li>柱が、アルミ板t5の6枚重ね×2（計12枚・約210g）で、かかるのは押す力（±86N程度）だけです。74番の作り直し（印刷ブロック2個＋アルミのカラー4本、約115g）にしてよいでしょうか。もっと簡単な形があれば教えてください。</li></ul></details>
+<p>柱が6枚重ねになったのは、部室のアルミ板が t2・t3・t5 だけ（11/18 に先輩に確認）という決まりに合わせて、元の t15 を t5 に分けたためです。うちの台は先輩の部品を流用したものではなく自作の仮の枠です。<span class="src">（S/学び.md、60 README 板厚の表の写し）</span> <span class="tag warn">未確認</span></p>
+<details><summary>詳しい表：項目ごとの内容と出典</summary>
 <div class="tablewrap"><table>
 <tr><th>項目</th><th>内容</th><th>状態・出典</th></tr>
 <tr><td>下の枠</td><td>台の板 B1・B2（t3）＋角管 C1・C2（20角 t1.5）。車体側の付け方が決まるまでの仮</td><td><span class="tag warn">未確認</span> <span class="src">69 README 11番</span></td></tr>
 <tr><td>台座板・柱</td><td>台座板t5の上に横のレールが載り、柱が受ける。柱をM3x40×4とM3x30×2が通る</td><td><span class="tag warn">未確認</span> <span class="src">74 mount 報告</span></td></tr>
 <tr><td>大きさの決まり</td><td>700mm立方は競技開始の時だけ（競技中は1000mm）。本人決定 11/18。競技課題の原文は 12/4 の README に「開始時700mm立方体、競技中1000mm立方体」とあります</td><td><span class="tag ok">済</span> <span class="src">作業台/仕事/春ロボ/README.md</span></td></tr>
 </table></div>
-<figure><img src="../img/arm/B_mount74_riser.png" alt="74番の柱"><figcaption>74番の柱の作り直し：印刷ブロック2個とアルミのカラー4本（台の板・台座板つき）。out61k に組み込み済み。</figcaption></figure>
-</section>
-<h2>怪しい点</h2>
+<ul>
+<li>74番の柱にすると部品は12→2、重さは210g→約115gになり、締め付けと高さ30mmはカラーが受けるので樹脂がへたりません。<span class="tag warn">未確認</span></li>
+<li>今あるねじと穴をそのまま使えます。</li>
+</ul>
+<p>こうしたらいい：車体の接地の端を決めて、150gの前提で倒れを出し直す。アルミのカラー（直径6・長さ30）が部室にあるか確かめる。下の枠を部品表で「仮」と分けておく（点検69の11番）。</p>
+</details>
+
+<h2>4　怪しい所</h2>
 <div class="risk">
   <h3><span class="tag bad">怪しい</span>倒れる心配</h3>
   <dl>
@@ -46,19 +72,7 @@
   </dl>
 </div>
 <div class="note warn">台全体の強さの計算（柱の圧縮・カラーの面圧・ボルトの引張）はありません。柱・台の板・管に、±15の穴のほかに±16の重なった穴の跡があります（前からの物）。取付枠のM3x25のうち4本は、名前の長さ25と形の長さ11が合いません。</div>
-<h2>参考にした所</h2><section>
-<p>先輩の機体は、15角パイプと継ぎ手の板（同じ板を使い回す）で柱を作っています。うちの台は先輩の部品を流用したものではなく自作の仮の枠で、参考にした点の記録はありません。柱が6枚重ねになったのは、部室のアルミ板が t2・t3・t5 だけ（11/18 に先輩に確認）という決まりに合わせて、元の t15 を t5 に分けたためです。<span class="src">（S/学び.md、60 README 板厚の表の写し）</span> <span class="tag warn">未確認</span></p></section>
-<h2>強み</h2>
-<ul>
-<li>74番の柱にすると部品は12→2、重さは210g→約115gになり、締め付けと高さ30mmはカラーが受けるので樹脂がへたりません。<span class="tag warn">未確認</span></li>
-<li>今あるねじと穴をそのまま使えます。</li>
-</ul>
-<h2>こうしたらいい</h2>
-<ul>
-<li>車体の接地の端を決めて、150gの前提で倒れを出し直す。</li>
-<li>アルミのカラー（直径6・長さ30）が部室にあるか確かめる。</li>
-<li>下の枠を部品表で「仮」と分けておく（点検69の11番）。</li>
-</ul>
-
+<details class="ai"><summary>質問の候補</summary><ul><li>重なった穴の跡（±15と±16）は、強度に響くので埋めたほうがよいでしょうか。</li></ul></details>
+<nav class="pager"><a href="side.html">← 横</a><a href="index.html">アームの入口</a><a href="senpai.html">先輩の機体 →</a></nav>
 </body>
 </html>

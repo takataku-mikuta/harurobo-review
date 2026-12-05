@@ -99,3 +99,20 @@ details[open]>summary{margin-bottom:6px}
 .axis dt{color:var(--sub)}
 .axis dd{margin:0}
 .chip{display:inline-block;border:1.5px solid var(--ink);border-radius:4px;padding:0 8px;margin:2px 4px 2px 0;font-size:.9em}
+
+/* 章の中の質問（12/5）。本人の質問は note q。AIが考えた候補は details.ai に畳む（先輩に見せる物ではない） */
+details.ai{background:transparent;border:2px dashed var(--line)}
+details.ai>summary{color:var(--sub)}
+details.ai>summary::before{content:"［AI案］";margin-right:.3em}
+details.ai ul{margin:.2em 0 .4em;padding-left:1.3em}
+details[open]>summary{position:sticky;top:0;background:var(--card);z-index:1}
+details.ai[open]>summary{background:var(--bg)}
+/* ことばの説明（小さな図＋1行） */
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.words .card svg{display:block;width:100%;max-width:260px;height:auto;margin:0 auto 4px}
+.words .card svg text{fill:var(--ink);font-size:16px}
+.words .card svg .ln{stroke:var(--ink);stroke-width:2.5;fill:none}
+.words .card svg .acc{stroke:var(--accent);stroke-width:3;fill:none}
+.words .card svg .mark{fill:var(--accent)}
+/* ページの道しるべ（同じ階の前後） */
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:24px 0 8px;font-weight:bold}

@@ -12,11 +12,17 @@
 <h1>先輩の機体（春ロボ2026）</h1>
 <p class="updated">最終更新 2026-12-05　対象の版 out61k</p>
 <p class="lead">先輩の春ロボ2026のCADのどこを見て、何を取り入れ、何を見比べただけかをまとめます。</p>
-
-<h2>先輩に聞きたいこと</h2>
-<div class="note q">上下は先輩の機体のポールアームをまねました。先輩のモーターは 385＋IG-32 と読みましたが、型番・電圧・減速比は実物で確かめられていません。先輩の機体では、減速比は 1/27 と 1/100 のどちらで、電圧は何Vだったでしょうか。</div><div class="note q">先輩のCADと、写真から起こしたCADで、上の管の位置が ±125 と ±160 で35mmずれていました。実物を後から改造しましたか。うちが寸法を使うなら、どちらを信じればよいでしょうか。</div><div class="note q">先輩の機体にある「がた止めのばね」が、CADの中に見当たりませんでした。上下・横のがたは、先輩の機体ではどう抑えていましたか。</div>
 <div class="note warn">この見方は、先輩の春ロボ2026のCAD（Inventor）を 11/17 に別のInventorで開いて読み取った記録からの写しです（保存はしていません）。写しなので数字は未確認です。部室で見た実物の写真は、そのとおりに撮ったものです。</div>
-<h2>見た所と、取った所</h2>
+
+<h2>1　先輩の機体の全体</h2>
+<figure class="fig-big"><img src="../img/arm/B_senpai_foot_iso.png" alt="先輩の機体の全体。足回り、ポールアーム、リングアーム"><figcaption>先輩の機体の全体（足回り＋ポールアーム＋リングアーム）。緑の数字は寸法。</figcaption></figure>
+<ul>
+<li>部品356個、大きさ855×633×610（アームを広げた状態）。八角の足回り＋上下するポールアーム（横855）＋左右に回るリングアーム。<span class="tag warn">未確認</span></li>
+<li>作り方の型：外枠・柱は15角パイプ、アーム・棚は10角パイプ。継ぎ手は同じ板を使い回す。形の複雑な保持具は3Dプリント（ABS）。市販部品は 000_parts から実寸で持ってくる。<span class="tag warn">未確認</span></li>
+</ul>
+<p class="src">出典：S＝OneDrive の 1ロボコン/春ロボ2026_先輩機体。S/学び.md、R/46_先輩ラックピニオン調査/README.md。</p>
+
+<h2>2　まねした所</h2>
 <div class="tablewrap"><table>
 <tr><th>見た所</th><th>取ったか</th><th>どこに入ったか</th></tr>
 <tr><td>① ポールアームの上下（ラックとピニオン）</td><td>取り入れた</td><td>上下と横の駆動 <a href="updown.html">上下</a>・<a href="side.html">横</a></td></tr>
@@ -24,19 +30,12 @@
 <tr><td>③ リングアームの爪</td><td>見比べただけ</td><td><a href="hand.html">ハンド</a>の「参考にした所」</td></tr>
 <tr><td>作り方の型（同じ板の使い回し、複雑な保持具は印刷、市販部品は実寸）</td><td>取り入れた</td><td>爪・枠・ホルダーの印刷の方針</td></tr>
 </table></div>
-<p class="src">出典：S＝OneDrive の 1ロボコン/春ロボ2026_先輩機体。S/学び.md、R/46_先輩ラックピニオン調査/README.md。</p>
-<h2>機体の全体</h2><section>
-<figure><img src="../img/arm/B_senpai_foot_iso.png" alt="先輩の機体の全体"><figcaption>先輩の機体の全体（足回り＋ポールアーム＋リングアーム）。緑の数字は寸法。</figcaption></figure>
-<ul>
-<li>部品356個、大きさ855×633×610（アームを広げた状態）。八角の足回り＋上下するポールアーム（横855）＋左右に回るリングアーム。<span class="tag warn">未確認</span></li>
-<li>作り方の型：外枠・柱は15角パイプ、アーム・棚は10角パイプ。継ぎ手は同じ板を使い回す。形の複雑な保持具は3Dプリント（ABS）。市販部品は 000_parts から実寸で持ってくる。<span class="tag warn">未確認</span></li>
-<li>まねなかった事：拘束だけでジョイントが0、版をファイル名で管理、材料が未設定で重さが出ない。<span class="tag warn">未確認</span></li>
-</ul>
-</section>
-<h2>① ポールアームの上下（取り入れた）</h2><section>
-<figure><img src="../img/arm/B_senpai_rack_side.png" alt="ラックとピニオン横"><figcaption>横から：ラックとピニオン z30、小歯車 z20（エンコーダーの軸）。</figcaption></figure>
-<figure><img src="../img/arm/B_senpai_rack_back.png" alt="後ろから"><figcaption>後ろから：エンコーダー（黒い円）、385＋IG-32とモーター板、ラック。</figcaption></figure>
-<figure><img src="../img/arm/B_senpai_rack_top.png" alt="上から"><figcaption>上から：角パイプ2本、モーター2本、エンコーダーの円板。</figcaption></figure>
+<h3>ポールアームの上下（取り入れた）</h3>
+<div class="grid"><figure><img src="../img/arm/B_senpai_rack_side.png" alt="ラックとピニオンを横から見た図"><figcaption>横から：ラックとピニオン z30、小歯車 z20（エンコーダーの軸）。</figcaption></figure>
+<figure><img src="../img/arm/B_senpai_rack_back.png" alt="後ろから見た図"><figcaption>後ろから：エンコーダー（黒い円）、385＋IG-32とモーター板、ラック。</figcaption></figure>
+<figure><img src="../img/arm/B_senpai_rack_top.png" alt="上から見た図"><figcaption>上から：角パイプ2本、モーター2本、エンコーダーの円板。</figcaption></figure></div>
+<p>ラック・ピニオン・385＋IG-32 の組みを、ほぼそのまま上下と横に使いました。<span class="tag warn">未確認</span></p>
+<details><summary>見た物と、うちでの形の対応表</summary>
 <div class="tablewrap"><table>
 <tr><th>見た物</th><th>先輩の形</th><th>うちでは</th></tr>
 <tr><td>モーター</td><td>マブチ385＋IG-32 → 6mm軸</td><td>同じ組み。うちは RS-385PH-2465。先輩の型番・比は未確認</td></tr>
@@ -45,20 +44,27 @@
 <tr><td>案内</td><td>10角パイプ2本にラックを面合わせ、ABSの保持具＋3mmのベアリング2個</td><td>C-MLG9 のリニアガイドに変えた</td></tr>
 <tr><td>板</td><td>主板 110×105 t10、副板 110×50 t6、間隔約40</td><td>2枚の構成は同じ。板は t2/3/5 の重ね</td></tr>
 </table></div>
+</details>
+<details class="ai"><summary>質問の候補</summary><ul><li>上下は先輩の機体のポールアームをまねました。先輩のモーターは 385＋IG-32 と読みましたが、型番・電圧・減速比は実物で確かめられていません。先輩の機体では、減速比は 1/27 と 1/100 のどちらで、電圧は何Vだったでしょうか。</li></ul></details>
+
+<h2>3　変えた所と理由</h2>
+<div class="grid">
+<figure><img src="../img/arm/B_senpai_polearm_iso.png" alt="ポールアーム全体"><figcaption>ポールアーム全体：横855の腕の両端に半円カップの手、まん中に上下の柱。</figcaption></figure>
+<figure><img src="../img/arm/senpai2026_polearm_hand_cups_iso.png" alt="半円カップの手"><figcaption>半円カップ2連の手と、腕の上のレール。保持具はABSの印刷で、手はスライドとエアシリンダで動く（図にシリンダは写っていない）。</figcaption></figure>
+<figure><img src="../img/arm/B_senpai_ringarm_iso.png" alt="リングアーム"><figcaption>リングアーム：縦長の板の爪2組、リニアガイドとエアシリンダで開閉。</figcaption></figure>
+</div>
+<p>手：うちの手は「2本の板の爪で挟む」形で、半円カップは使っていません（見比べただけ）。</p>
+<p>爪：先輩は555で回す軸（ベアリング10-19）、リニアガイド SSEB10＋エアシリンダ CJ2B10-130（ストローク130）で開閉（学び.md）。うちは空気を使わず、サーボ（STS3215）とラックで開閉します。</p>
+<p>案内と板：先輩の10角パイプと保持具から、C-MLG9 と t2/3/5 の板の重ねに変えました。柱が6枚重ねになったのは、部室のアルミ板が t2・t3・t5 だけという決まりのためです。</p>
 <div class="note bad">先輩のモーターの読みが記録で割れています。S/学び.md は先輩のポールアームを「M2006＋ラックとピニオン」と書いていますが、46番の調査では実際は「385＋IG-32 → ピニオン z30」と読んでいます。M2006＋鋼の歯車 z22 もデータの中にありますが、かみ合う相手がなく、前の案の残りの可能性が高いです（未確認）。</div>
+<p>まねなかった事：拘束だけでジョイントが0、版をファイル名で管理、材料が未設定で重さが出ない。<span class="tag warn">未確認</span></p>
+
+<h2>4　確かめたいこと</h2>
 <p>部室で見た実物の写真です。IG-32 のラベルは「IG32-027 1/27」、同じモーターの裏は「RS-385PH-2465 1:100」で、比が食い違います。</p>
 <div class="grid"><figure><img src="../img/arm/B_real_IG32_027.jpg" alt="IG-32のラベル"><figcaption>IG-32 のラベル「IG32-027 1/27」</figcaption></figure>
 <figure><img src="../img/arm/B_real_RS385_1to100.jpg" alt="モーターの裏"><figcaption>同じモーターの裏「RS-385PH-2465 1:100」</figcaption></figure>
 </div>
-<p>先輩の部品のSTEPは R/46_先輩ラックピニオン調査/parts_step/ にあります。46番で確かめていないこと：385の電圧・実際の比、ストロークの実値、ラックを留めるねじ、エンコーダーの型番、がた用のばね（見当たらない）。</p></section>
-<h2>② ポールアームの手（見比べただけ）</h2><section>
-<figure><img src="../img/arm/B_senpai_polearm_iso.png" alt="ポールアーム全体"><figcaption>ポールアーム全体：横855の腕の両端に半円カップの手、まん中に上下の柱。</figcaption></figure>
-<figure><img src="../img/arm/senpai2026_polearm_hand_cups_iso.png" alt="半円カップの手"><figcaption>半円カップ2連の手と、腕の上のレール。保持具はABSの印刷で、手はスライドとエアシリンダで動く（図にシリンダは写っていない）。</figcaption></figure>
-<p>うちの手は「2本の板の爪で挟む」形で、半円カップは使っていません。</p></section>
-<h2>③ リングアームの爪（見比べただけ）</h2><section>
-<figure><img src="../img/arm/B_senpai_ringarm_iso.png" alt="リングアーム"><figcaption>リングアーム：縦長の板の爪2組、リニアガイドとエアシリンダで開閉。</figcaption></figure>
-<p>555で回す軸（ベアリング10-19）、爪はリニアガイド SSEB10＋エアシリンダ CJ2B10-130（ストローク130）で開閉（学び.md）。うちは空気を使わず、サーボ（STS3215）とラックで開閉します。</p></section>
-<h2>怪しい点</h2>
+<p>先輩の部品のSTEPは R/46_先輩ラックピニオン調査/parts_step/ にあります。46番で確かめていないこと：385の電圧・実際の比、ストロークの実値、ラックを留めるねじ、エンコーダーの型番、がた用のばね（見当たらない）。</p>
 <div class="risk">
   <h3><span class="tag bad">怪しい</span>写真から起こしたCADと、先輩のCADの寸法のずれ</h3>
   <dl>
@@ -67,6 +73,7 @@
     <dt>聞きたいこと</dt><dd>どちらが実機に近いか、覚えていれば教えてください。</dd>
   </dl>
 </div>
-
+<details class="ai"><summary>質問の候補</summary><ul><li>先輩のCADと、写真から起こしたCADで、上の管の位置が ±125 と ±160 で35mmずれていました。実物を後から改造しましたか。うちが寸法を使うなら、どちらを信じればよいでしょうか。</li><li>先輩の機体にある「がた止めのばね」が、CADの中に見当たりませんでした。上下・横のがたは、先輩の機体ではどう抑えていましたか。</li></ul></details>
+<nav class="pager"><a href="base.html">← 台</a><a href="index.html">アームの入口</a></nav>
 </body>
 </html>
