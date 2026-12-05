@@ -95,6 +95,7 @@ AGENTS.md             この説明書（CLAUDE.md は「これを読め」だけ
 - 送るのは本人。Claude は安全フックで送信を止められているので、コミットまでして本人に送信の命令を頼む。
 - 反映は push の1〜2分後。見る側は再読み込みが要る。
 - Claude が使えるときは、同じ中身をアーティファクトにも出してよい（おまけ。正は GitHub Pages）。
+- 本人がスマホで送れないとき（12/5）：「OKだから送って」と言われても Claude の送信はフックで止まる（抜け道は使わない）。代わりに arm/*.html の `../style.css`・`../img/` を外した写しを scratchpad に作り、入口を本文だけにして Artifact の files 付きで出すとスマホで見られる（例 https://claude.ai/artifact/GUSapgdcTSPABAUm2JcMsk 、本人専用）。
 
 ## いま何ができているか（直したらここも書き足す）
 | ページ | 状態 |
