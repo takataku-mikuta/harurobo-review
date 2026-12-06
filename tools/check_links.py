@@ -29,7 +29,7 @@ for page in sorted(ROOT.rglob("*.html")):
     for url in re.findall(r'(?:href|src)="([^"]+)"', text):
         if url.startswith(("http://", "https://", "mailto:", "#")):
             continue
-        target = (page.parent / url.split("#")[0]).resolve()
+        target = (page.parent / url.split("#")[0].split("?")[0]).resolve()
         if not target.exists():
             problems.append(f"{rel}: 切れている {url}")
 

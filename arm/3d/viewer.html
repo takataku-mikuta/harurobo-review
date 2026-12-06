@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>アームの3D</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body class="v3d">
+<div id="bar">
+  <div class="row" id="poses" aria-label="姿勢"><span class="lbl">姿勢</span></div>
+  <div class="row" id="groups" aria-label="見る所"><span class="lbl">見る所</span></div>
+  <div class="row" id="subs" hidden aria-label="ハンドの中"><span class="lbl">ハンドの中</span></div>
+  <div class="row opts">
+    <label><input type="checkbox" id="ghost" checked> まわりを薄く残す</label>
+    <button type="button" id="fit">全体が入るように戻す</button>
+    <a id="full" href="#" target="_top">大きな画面で開く</a>
+  </div>
+</div>
+<div id="stage" tabindex="0" aria-label="3Dの表示。ドラッグで回す、ホイールか2本指で拡大、右ドラッグか2本指で移動">
+  <div id="msg">読み込み中…</div>
+</div>
+<div id="info">部品を押すと、その名前がここに出ます。<span class="src">ドラッグで回す／ホイールか2本指で拡大／右ドラッグか2本指で移動</span></div>
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.min.js"}}</script>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

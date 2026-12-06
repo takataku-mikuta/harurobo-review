@@ -25,6 +25,7 @@ AGENTS.md             この説明書（CLAUDE.md は「これを読め」だけ
 
 ## 見た目の決まり
 - HTML と style.css だけ。JavaScript・外部のライブラリ・組み立ての道具（npm など）は使わない。どのAIでも直せるように。
+- 例外は3Dビューアだけ（12/6 本人「押したら3Dで読み込む枠を」）。`arm/3d/`（viewer.html・viewer.js・viewer.css・embed.js）と `vendor/three/`（three.js 0.160.0 をフォルダに置いたもの。外から読み込まない）に閉じる。ほかのページに JavaScript を書かない。下の「3Dビューア」。
 - 全ページの head に `<meta name="robots" content="noindex,nofollow">` と viewport を入れる（見本どおり）。
 - 本人は色弱。**状態を色だけで分けない**。必ず文字の札を付ける。
   - 札：`<span class="tag ok">済</span>` `tag q`＝相談 `tag warn`＝未確認 `tag bad`＝怪しい `tag todo`＝準備中
@@ -75,6 +76,14 @@ AGENTS.md             この説明書（CLAUDE.md は「これを読め」だけ
 - 詳しい経緯：`~/.remember/topics/harurobo_cad.md`（長い。末尾が最新）
 - 食い違ったら、新しい日付の記録と原文（CAD・PDF）を正とする。
 
+## 3Dビューア（12/6 Claude）
+- 中身：`arm/3d/arm_<姿勢>.glb`（start・floor_1L・tilt_m45・dice、各約9MB）と `arm/3d/groups.json`（部品→まとまりの対応）。
+- 作り直し：`bash tools/arm3d_build.sh [版のフォルダ]`。STEP を `cad step export` で GLB にし、`tools/arm3d_groups.py` で部品名から まとまり を決める（名前で決まらない部品は一番近い部品に合わせる）。版が変わって部品名が変わったら arm3d_groups.py の RULES を足す。
+- ページに埋める：`<script src="3d/embed.js" defer></script>` を head に入れ、`<div class="v3d-box" data-src="3d/viewer.html?focus=hand&amp;pose=dice"><div class="v3d-start"><img …><button type="button">3Dで見る（約9MB）</button></div></div>`。押すまで読み込まない。
+- URL の指定：pose（姿勢）、focus（all・base・side・updown・tilt・roll・hand）、sub（hand のときだけ claw・rod・frame）、ghost（0でまわりを消す）。
+- まとまりの呼び名：side は「前後に動く所」（本人の呼び方 12/6）。CADの部品名の h（横）と同じもの。
+- 手元で見るときは `python -m http.server` で開く（file:// では読めない）。ブラウザが古い style.css を覚えていることがあるので、変えたら再読み込み。
+
 ## 図の足し方
 - 画像は `img/arm/` か `img/machine/` に写してから使う（ほかのフォルダを直接指さない。公開で切れる）。
 - 名前は英数字と `_` だけ（例 `arm_out61k_start_iso.png`）。1枚おおむね500KB以下。大きければ縮める。
@@ -101,11 +110,13 @@ AGENTS.md             この説明書（CLAUDE.md は「これを読め」だけ
 | ページ | 状態 |
 |---|---|
 | index.html（機体全体） | 骨組み。アーム以外は準備中 |
-| arm/index.html | 12/5 図が主役・8章（最後に ことば）。質問はすべて［AI案］の畳みで、本人の質問はまだ0 |
+| arm/index.html | 12/6 本人の話の順に組み直した骨組み：先輩へ→1いま作っているアーム（3D）→2仕事4つ→3動き5つ→4月曜に作るレール→5こう作ろうとしている所（ハンド・ロール・傾き、各3D）→6ことば→7自分用メモ（畳み）。本人の質問は2つ（ハンドの刷り方、ロールはいけるか）。4章の本人の質問は空欄 |
+| arm/3d/ | 12/6 3Dビューア。全体・まとまりごと・ハンドの中の3つ・4姿勢 |
 | arm/ 部分ごと（hand・roll・tilt・updown・side・base・senpai） | 12/5 13:20 図が主役の形に作り直した（全体→動き→仕組み→怪しい所、下に前後の案内）。数字の多くは11/22の写しで未確認の札つき |
 | レール・足回り | 準備中 |
 
 ## 作業の記録（新しいものを上に。日時・誰・何をした・確かめたこと）
+- 2026-12-06 10:20 Claude担当：本人外出中に、アームの入口を本人の話した章立てに組み直し、3Dビューア（arm/3d、vendor/three、tools/arm3d_*）を作った。説明書に JavaScript の例外を足した。部分ページ7枚は手を付けていない（横の呼び名も side.html は「横」のまま）。確かめた：手元サーバーで4姿勢の読み込み、まとまり・ハンドの中の切り替え、部品を押すと名前、入口の枠を押して読み込み、幅1280・390、明暗。未確認：実機のスマホ・GitHub Pages 上での読み込み時間、まとまりの分け方のうちねじ・ナット100個は近さで決めたもの。
 - 2026-12-05 13:20 Claude担当：本人外出中に「アームだけ見やすく」。入口と部分7ページを同じ章立てにし、質問はすべて details.ai（［AI案］）へ、入口に章8 ことば を足した。style.css に details.ai・.words・.pager を足した。確かめた：check_links 問題なし、8ページ×幅1280・390×明暗の32枚で横はみ出し0・画像切れ0、note q 0件。
 - 2026-12-05 Claude担当：arm/index.html を図が主役で作り直した（7章、質問は説明の中）。図 arm_out61k_groups.png は out61k の assembly_start.step を build123d で読み、部品名の頭と位置（z・y）で6つに分けて自作の陰影で塗った（台＝固定、横＝tube_h・rack_h・ej・carriage・v系の板と歯車、上下＝tube_v・rail・rack_v・ledge・pad、傾き＝tilt・gear_G・servo_STS、ロール＝roll・hub、爪＝z240以下の残り）。姿勢の側面図 arm_pose_*.png は同じ分け方で4姿勢から自作。確かめた：check_links 問題なし、幅1280・390の明るい・暗い、横はみ出し0・画像切れ0。
 - 2026-12-04 23:51 Claude：本人が公開リポジトリを作って送り、Pages を有効にした。公開リンクで入口・アーム・上下・図・style.css が200を返すことを確かめた。

@@ -116,3 +116,10 @@ details.ai[open]>summary{background:var(--bg)}
 .words .card svg .mark{fill:var(--accent)}
 /* ページの道しるべ（同じ階の前後） */
 .pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:24px 0 8px;font-weight:bold}
+
+/* 3Dの枠（arm/3d/embed.js）。押すまで読み込まない。JavaScriptはこの枠とビューアだけ */
+.v3d-box{border:1px solid var(--line);border-radius:8px;background:var(--card);margin:12px 0;overflow:hidden}
+.v3d-box .v3d-start{display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 12px;text-align:center}
+.v3d-box .v3d-start button{font:inherit;font-weight:bold;padding:8px 16px;border-radius:8px;border:2px solid var(--accent);color:var(--accent);background:var(--bg);cursor:pointer}
+.v3d-box iframe{display:block;width:100%;height:min(80vh,640px);border:0}
+.v3d-box .v3d-start img{max-width:min(100%,420px);border:0;background:none}
