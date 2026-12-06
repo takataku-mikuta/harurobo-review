@@ -15,6 +15,7 @@
   <div class="row" id="subs" hidden aria-label="ハンドの中"><span class="lbl">ハンドの中</span></div>
   <div class="row opts">
     <label><input type="checkbox" id="ghost" checked> まわりを薄く残す</label>
+    <label><input type="checkbox" id="gcolor"> まとまりで色分け</label>
     <button type="button" id="fit">全体が入るように戻す</button>
     <a id="full" href="#" target="_top">大きな画面で開く</a>
   </div>
@@ -22,6 +23,7 @@
 <div id="stage" tabindex="0" aria-label="3Dの表示。ドラッグで回す、ホイールか2本指で拡大、右ドラッグか2本指で移動">
   <div id="msg">読み込み中…</div>
 </div>
+<div id="legend" aria-label="色の見方"><span><i class="sw" style="background:#c9cbce"></i>アルミ板・角パイプ</span><span><i class="sw" style="background:#e8731a"></i>3Dプリント</span><span><i class="sw" style="background:#1c1c1e"></i>モーター・サーボ</span><span><i class="sw" style="background:#e6c21a"></i>ベアリング</span><span><i class="sw" style="background:#80868e"></i>案内レール・鋼の歯車</span><span><i class="sw" style="background:#4a4b50"></i>ねじ類</span><span><i class="sw" style="background:#ecebe4"></i>樹脂ラック</span><span class="src">押した部品の材料は下に文字で出ます</span></div>
 <div id="info">部品を押すと、その名前がここに出ます。<span class="src">ドラッグで回す／ホイールか2本指で拡大／右ドラッグか2本指で移動</span></div>
 <script type="importmap">{"imports":{"three":"../../vendor/three/three.module.min.js"}}</script>
 <script type="module" src="viewer.js"></script>

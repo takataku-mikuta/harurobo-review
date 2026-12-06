@@ -32,12 +32,31 @@ const JP = {
 };
 const jpName = n => n.split('_').map(w => JP[w] || JP[w.replace(/\d+$/, '')] || null).filter(Boolean).join('・');
 
+// 材料ごとの色。先輩の機体の慣習（アルミ板・角パイプは明るい灰、モーターは黒、印刷ははっきりした色）と
+// 本人の指定（11/14：印刷はオレンジ・モーターは黒・ベアリングに目印）に合わせる。上から順に最初に当たったもの。
+const MATERIAL = [
+  { re: /^ref_/, label: '参照（ボトル・サイコロ）', color: null },
+  { re: /servo_rod|^rod_/, label: 'ステンレスの棒', color: 0xb9bdc3, metal: 0.7 },
+  { re: /print_|_PLA|servo_plate|^collar_print/, label: '3Dプリント', color: 0xe8731a },
+  { re: /motor|servo|encoder|gearhead/, label: 'モーター・サーボ', color: 0x1c1c1e },
+  { re: /bearing/, label: 'ベアリング（目印）', color: 0xe6c21a },
+  { re: /^guide_/, label: '案内レール・ブロック', color: 0x80868e, metal: 0.6 },
+  { re: /^rack_/, label: '樹脂ラック', color: 0xecebe4 },
+  { re: /gear_G4|_alu|^plate_|^tube_|cheek_P/, label: 'アルミ板・角パイプ', color: 0xc9cbce, metal: 0.35 },
+  { re: /^gear_/, label: '鋼の歯車', color: 0x8d9198, metal: 0.6 },
+  { re: /shaft|^pin_/, label: 'ステンレスの軸・ピン', color: 0xb9bdc3, metal: 0.7 },
+  { re: /rubber|tape|switch/, label: 'ゴム・テープ・スイッチ', color: 0x2a2a2a },
+  { re: /^(bolt|nut|collar|washer|standoff|rivnut|spacer|ring)_/, label: 'ねじ・ナット・カラー', color: 0x4a4b50, metal: 0.5 },
+];
+const matInfo = n => MATERIAL.find(m => m.re.test(n || '')) || null;
+
 const q = new URLSearchParams(location.search);
 const state = {
   pose: POSES.some(p => p.key === q.get('pose')) ? q.get('pose') : 'start',
   focus: q.get('focus') || 'all',
   sub: q.get('sub') || 'all',
   ghost: q.get('ghost') !== '0',
+  groupColor: q.get('color') === 'group',
 };
 
 const $ = id => document.getElementById(id);
@@ -73,7 +92,7 @@ function resize() {
 new ResizeObserver(resize).observe(stage);
 
 const mats = {};
-const mat = hex => (mats[hex] ||= new THREE.MeshStandardMaterial({ color: hex, roughness: 0.6, metalness: 0.1 }));
+const mat = (hex, metal = 0.1) => (mats[hex + '/' + metal] ||= new THREE.MeshStandardMaterial({ color: hex, roughness: metal > 0.3 ? 0.45 : 0.6, metalness: metal }));
 const ghostMat = new THREE.MeshStandardMaterial({ color: 0x9a9aa0, transparent: true, opacity: 0.12, depthWrite: false });
 const pickMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffd200, emissiveIntensity: 0.6 });
 
@@ -98,6 +117,8 @@ function load(pose) {
           o.userData.part = partName(o);
           o.userData.group = G.part[o.userData.part] || 'none';
           o.userData.sub = G.hand[o.userData.part] || null;
+          o.userData.orig = o.material;
+          o.userData.mat = matInfo(o.userData.part || o.name);
         }
       });
       cache[pose] = root;
@@ -124,7 +145,10 @@ function paint() {
     o.visible = f || state.ghost;
     if (o === picked) o.material = pickMat;
     else if (!f) o.material = ghostMat;
-    else if (state.focus === 'hand' && o.userData.sub) o.material = mat(SUBCOLOR[o.userData.sub]);
+    else if (!state.groupColor) {
+      const m = o.userData.mat;
+      o.material = m && m.color != null ? mat(m.color, m.metal || 0.1) : o.userData.orig;
+    } else if (state.focus === 'hand' && o.userData.sub) o.material = mat(SUBCOLOR[o.userData.sub]);
     else o.material = mat(COLOR[o.userData.group]);
     o.renderOrder = f ? 0 : 1;
   });
@@ -179,7 +203,8 @@ renderer.domElement.addEventListener('pointerup', e => {
   const s = picked.userData.sub && G.hand_sub.find(x => x.key === picked.userData.sub);
   const raw = picked.userData.part || picked.name;
   const jp = jpName(raw);
-  $('info').firstChild.textContent = `${g ? g.label : '未分類'}${s ? '・' + s.label : ''}：${jp ? jp + '　' : ''}（${raw}）`;
+  const mi = picked.userData.mat;
+  $('info').firstChild.textContent = `${g ? g.label : '未分類'}${s ? '・' + s.label : ''}：${jp ? jp + '　' : ''}（${raw}）${mi ? '　材料：' + mi.label : ''}`;
 });
 
 // ボタン
@@ -207,6 +232,8 @@ function buildUi() {
   }
   ui.subs.all = btn($('subs'), 'ハンド全部', null, () => { state.sub = 'all'; paint(); fit(); syncUi(); });
   for (const s of G.hand_sub) ui.subs[s.key] = btn($('subs'), s.label, SUBCOLOR[s.key], () => { state.sub = s.key; paint(); fit(); syncUi(); });
+  $('gcolor').checked = state.groupColor;
+  $('gcolor').addEventListener('change', e => { state.groupColor = e.target.checked; paint(); syncUi(); });
   $('ghost').checked = state.ghost;
   $('ghost').addEventListener('change', e => { state.ghost = e.target.checked; paint(); syncUi(); });
   $('fit').addEventListener('click', fit);
@@ -216,7 +243,8 @@ function syncUi() {
   for (const [k, b] of Object.entries(ui.groups)) b.setAttribute('aria-pressed', k === state.focus);
   for (const [k, b] of Object.entries(ui.subs)) b.setAttribute('aria-pressed', k === state.sub);
   $('subs').hidden = state.focus !== 'hand';
-  const u = new URLSearchParams({ pose: state.pose, focus: state.focus, sub: state.sub, ghost: state.ghost ? '1' : '0' });
+  document.body.classList.toggle('gcolor', state.groupColor);
+  const u = new URLSearchParams({ pose: state.pose, focus: state.focus, sub: state.sub, ghost: state.ghost ? '1' : '0', color: state.groupColor ? 'group' : 'real' });
   history.replaceState(null, '', '?' + u);
   $('full').href = 'viewer.html?' + u;
   $('full').hidden = window.top === window;
