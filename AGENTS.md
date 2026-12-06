@@ -101,7 +101,7 @@ AGENTS.md             この説明書（CLAUDE.md は「これを読め」だけ
 - **push は本人が「送って」と言ったときだけ**（外への送信なので）。AIはコミットまで。
 - 送り先：https://github.com/takataku-mikuta/harurobo-review （公開）、GitHub Pages は main の一番上のフォルダ。
 - 先輩に渡すリンク：https://takataku-mikuta.github.io/harurobo-review/
-- 送るのは本人。Claude は安全フックで送信を止められているので、コミットまでして本人に送信の命令を頼む。
+- 12/6から Claude が `git -C ~/local-work/harurobo-review push` で送ってよい（本人の依頼で、普通の送信は承認ボタンに変えた。強制の送信は止まる）。Codex・Antigravity は送らない。
 - 反映は push の1〜2分後。見る側は再読み込みが要る。
 - Claude が使えるときは、同じ中身をアーティファクトにも出してよい（おまけ。正は GitHub Pages）。
 - 本人がスマホで送れないとき（12/5）：「OKだから送って」と言われても Claude の送信はフックで止まる（抜け道は使わない）。代わりに arm/*.html の `../style.css`・`../img/` を外した写しを scratchpad に作り、入口を本文だけにして Artifact の files 付きで出すとスマホで見られる（例 https://claude.ai/artifact/GUSapgdcTSPABAUm2JcMsk 、本人専用）。
