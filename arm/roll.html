@@ -10,7 +10,7 @@
 <body>
 <p class="crumb"><a href="../index.html">機体全体</a> ＞ <a href="index.html">アーム</a> ＞ ロール</p>
 <h1>ロール</h1>
-<p class="updated">最終更新 2026-12-05　対象の版 out61k</p>
+<p class="updated">最終更新 2026-12-06　対象の版 out61k（12/6 の直し R1f は <a href="#v76">5章</a>）</p>
 <p class="lead">手首の先で、ハンドをひねる所です。位置決めピンの側の頬板をアルミにした R1e（案B）で固めました。</p>
 
 <h2>1　ロールの全体</h2>
@@ -70,7 +70,7 @@
   <h3><span class="tag bad">怪しい</span>6805ZZ ひとつで曲げを受けてよいか</h3>
   <dl>
     <dt>何が心配か</dt><dd>深溝玉軸受は隙間で傾きが出ます。曲げの定格は計算していません。</dd>
-    <dt>いまの考え</dt><dd>まず試して、がたが大きければ2つ並べます。</dd>
+    <dt>いまの考え</dt><dd>まず試して、がたが大きければ2つ並べます。12/6 に最初から2個にしました（<a href="#v76">5章</a>）。</dd>
     <dt>聞きたいこと</dt><dd>最初から2つにしておくべきでしょうか。</dd>
   </dl>
 </div>
@@ -119,6 +119,54 @@
 <li>こうしたらいい：軸受交換の手順を F1b を付けたままで確かめ直す。150g で62・63の強度表を出し直す。試し刷りの小片で薄い壁を確かめる。ロールの軽さは傾きに約9%しか効かないので急ぎません。</li>
 </ul>
 </details>
+
+<h2 id="v76">5　12/6 の直し：軸受を2個にした（R1f）</h2>
+<div class="diagram">
+<svg viewBox="0 0 440 650" role="img" aria-labelledby="v76r-t" style="max-height:640px">
+<title id="v76r-t">ロール軸に沿って積んだ部品の比べ。上の前の版 R1e は軸受1個で、ハンドの曲げの一部がサーボの軸にかかる。下の76版 R1f は軸受を上下に2個（中心の間11mm）にし、サーボは15.5mm上げて、駆動板の平行ピン2本で回す力だけを渡す</title>
+<text x="10" y="40">前の版 R1e</text>
+<rect x="60" y="60" width="120" height="60" class="fillh"/><text x="120" y="96" text-anchor="middle">サーボ</text>
+<rect x="95" y="120" width="50" height="10" class="box"/>
+<rect x="65" y="130" width="110" height="18" class="box"/><line x1="200" y1="139" x2="232" y2="139" class="ln"/><text x="238" y="144">ハブ（印刷）</text>
+<rect x="55" y="164" width="130" height="28" class="ln"/><path d="M55 164L185 192M55 192L185 164" class="ln"/><line x1="200" y1="178" x2="232" y2="178" class="ln"/><text x="238" y="183">軸受 1個</text>
+<rect x="85" y="148" width="70" height="80" class="dash"/><line x1="200" y1="216" x2="232" y2="216" class="ln"/><text x="238" y="221">ハンドの筒</text>
+<text x="10" y="262">サーボの軸に横の力：上限 約68N</text>
+<line x1="10" y1="285" x2="430" y2="285" class="dash"/>
+<text x="10" y="310">76版 R1f</text>
+<rect x="60" y="330" width="120" height="60" class="fillh"/><text x="120" y="366" text-anchor="middle">サーボ</text><line x1="200" y1="360" x2="232" y2="360" class="ln"/><text x="238" y="365">15.5mm 上げた</text>
+<rect x="95" y="390" width="50" height="10" class="box"/>
+<rect x="65" y="400" width="110" height="10" class="box"/><line x1="200" y1="405" x2="232" y2="405" class="ln"/><text x="238" y="410">駆動板 アルミ t3</text>
+<rect x="84" y="406" width="8" height="18" class="fillh"/><rect x="148" y="406" width="8" height="18" class="fillh"/>
+<rect x="68" y="416" width="104" height="14" class="box"/><line x1="200" y1="427" x2="232" y2="427" class="ln"/><text x="238" y="432">ピン2本＋鍵板 t5</text>
+<rect x="50" y="444" width="140" height="28" class="ln"/><path d="M50 444L190 472M50 472L190 444" class="ln"/><line x1="200" y1="458" x2="232" y2="458" class="ln"/><text x="238" y="463">軸受 B2（足した）</text>
+<rect x="50" y="472" width="140" height="14" class="dash"/><line x1="200" y1="479" x2="232" y2="479" class="ln"/><text x="238" y="484">間座</text>
+<rect x="50" y="486" width="140" height="28" class="ln"/><path d="M50 486L190 514M50 514L190 486" class="ln"/><line x1="200" y1="500" x2="232" y2="500" class="ln"/><text x="238" y="505">軸受 B1（今の所）</text>
+<rect x="85" y="430" width="70" height="120" class="dash"/><line x1="200" y1="540" x2="232" y2="540" class="ln"/><text x="238" y="545">ハンドの筒とハブ</text>
+<text x="10" y="586">サーボの軸に横の力：ほぼ 0</text>
+<text x="10" y="610" class="sub">曲げは軸受2個（中心の間11mm）で受ける</text>
+<text x="10" y="640" class="sub">ロール軸に沿って切った模式図。×の入った箱が軸受。実寸ではない</text>
+</svg>
+</div>
+<p>軸受を2個にして11mm離し、ハンドの重さと曲げは軸受が受けます。サーボとハブはねじでつながず、駆動板の平行ピン2本が鍵板の溝に入って回す力だけを渡します（調べもの R1〜R3。先輩の失敗 F01・F06・F45「モーター軸に曲げを預けない」と同じ向き）。</p>
+<figure><img src="../img/arm/arm76_roll_r1f_section.png" alt="R1f をロール軸で切った断面。上からサーボ、駆動板と鍵板、上の軸受、間座、下の軸受、ハンドの枠の順に積まれる"><figcaption>R1f の断面（76番の確かめ用の図）。上から サーボ（大きい箱）→ 駆動板・鍵板 → 軸受 B2 → 間座 → 軸受 B1 → ハンドの枠。</figcaption></figure>
+<p>サーボを替えるときは、上から抜くだけで軸受に触れません。ハンドの取付（筒 直径25・M3 の穴）と傾き側の取付は前の版と同じ形です。</p>
+
+<h3>±180度の配線の通り道</h3>
+<p>座の下の筒のまわりに輪の形のすき間を空け、線はそこで巻き付く・ほどけるようにしました。両端は結束バンドで留めます。スリップリングは入れません（調べもの R4）。留めの間の線は 100mm、ソフトの上限は ±175度。</p>
+
+<h3>重さと負担</h3>
+<div class="tablewrap"><table>
+<tr><th></th><th>重さ（目安）</th><th>サーボの軸の横の力</th><th>傾きの負担の増え</th></tr>
+<tr><td>R1e（前）</td><td>206g</td><td>上限 約68N</td><td>—</td></tr>
+<tr><td>R1f（76版）</td><td>268g（+62g）</td><td>ほぼ 0</td><td>+0.03N·m（ハンド全体の約2%）</td></tr>
+</table></div>
+<p class="src">R/76_アーム最強化_1206/roll/報告.md、check76f.json（ロール ±45〜±180度で重なり0、配線の通り道に物0）。68N は軸受1個が傾きを全く受けないときの上限の見積もり。6805ZZ の重さ 22g は仮</p>
+<div class="note bad">傾き −90（床のボトルとサイコロを取る姿勢）で、サーボを上げた分、後ろの板が上下の手の板に 0.5mm 食い込みます（アーム全体の検査 out76b で見つかった）。後ろの板の縁を削る直しを進めています。<span class="src">R/76_アーム最強化_1206/out76b/報告.md</span></div>
+<div class="note warn">月曜の加工の対象ではありません。ただ R1e の頬板（アルミ t5）を先に切っていたら、柱が短くなり穴の位置も変わるので、そのままは使えません。印刷のはめあい（ハブと軸受の内輪、座の穴）と、コネクタの上のすき間 約7mm は試し刷りと実物で確かめます。</div>
+<details class="ai"><summary>質問の候補</summary><ul>
+<li>軸受2個の間を 11mm しか離せていない。これで傾きのがたは十分小さくなるか。</li>
+<li>ピンの溝は横に 0.05mm のすき間しかない。印刷の座で位置を決めているので、ずれてサーボに横の力が戻らないか。</li>
+</ul></details>
 
 <nav class="pager"><a href="hand.html">← ハンド</a><a href="index.html">アームの入口</a><a href="tilt.html">傾き →</a></nav>
 </body>

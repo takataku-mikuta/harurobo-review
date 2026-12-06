@@ -10,7 +10,7 @@
 <body>
 <p class="crumb"><a href="../index.html">機体全体</a> ＞ <a href="index.html">アーム</a> ＞ 上下の昇降</p>
 <h1>上下の昇降</h1>
-<p class="updated">最終更新 2026-12-05　対象の版 out61k</p>
+<p class="updated">最終更新 2026-12-06　対象の版 out61k（12/6 の直しは out76b、<a href="#v76">5章</a>）</p>
 <p class="lead">縦の角管がラックとピニオンで上下します。電圧は部室で見てから決め、それまで減速比 1:100 で仮置きです。</p>
 
 <h2>1　上下の全体</h2>
@@ -67,7 +67,7 @@
   <h3><span class="tag bad">怪しい</span>案内ブロックの間隔が狭い</h3>
   <dl>
     <dt>何が心配か</dt><dd>ブロックの間隔は30.2mmで、重心はブロックの下 約273mm（start）。てこの比は9〜16倍です。壊れるより、先が揺れるのが心配です。C-MLG9 の許容モーメントは原文を確かめていません。</dd>
-    <dt>いまの考え</dt><dd>振れ止めで支える長さを増やしました（組み込み済み）。ただし左右の揺れは止まりません。間隔を広げる案は、高さの余裕8.8mmとぶつかります。</dd>
+    <dt>いまの考え</dt><dd>振れ止めで支える長さを増やしました（組み込み済み）。ただし左右の揺れは止まりません。間隔を広げる案は、高さの余裕8.8mmとぶつかります。12/6 に、取れる最大の 40.8mm まで広げました（<a href="#v76">5章</a>）。</dd>
     <dt>聞きたいこと</dt><dd>この間隔で足りるか、振れ止めを増やすか、案内を2本にするか、どれがよいでしょうか。</dd>
   </dl>
 </div>
@@ -121,6 +121,89 @@
 <li>こうしたらいい：部室で385を数台回して減速比を確かめる。ソフトの上限を V=323 前後に合わせる（60のtop姿勢と67のURDFは331のまま）。案内ブロックの間隔は、振れ止めの効き方を見てから決める。</li>
 </ul>
 </details>
+
+<h2 id="v76">5　12/6 の直し（76版、月曜のレール）</h2>
+<p>調べもの20問の結果から、月曜に加工するレールまわりを4つ直しました。変わるのはアルミ板7枚の穴だけで、レール・管・ラックとそのねじは変わりません。<span class="src">R/76_アーム最強化_1206/rail/報告.md</span></p>
+
+<h3>① 案内ブロックの間隔を 30.1 → 40.8mm に広げた</h3>
+<div class="diagram">
+<svg viewBox="0 0 440 340" role="img" aria-labelledby="v76a-t">
+<title id="v76a-t">案内ブロック2個の間隔の比べ。左が前の版で間隔30.1mm、右が76版で上のブロックを10.7mm上げて40.8mm。下に吊った手の先までが長いほど揺れが大きく出る</title>
+<defs><marker id="v76a-ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+<text x="110" y="24" text-anchor="middle">前の版</text>
+<text x="330" y="24" text-anchor="middle">76版</text>
+<line x1="60" y1="40" x2="60" y2="240" class="ln"/><text x="52" y="236" text-anchor="end" class="sub">レール</text>
+<rect x="68" y="60" width="44" height="40" class="dash"/><rect x="68" y="120" width="44" height="40" class="dash"/>
+<line x1="128" y1="80" x2="128" y2="140" class="acc" marker-start="url(#v76a-ah)" marker-end="url(#v76a-ah)"/>
+<text x="136" y="116">30.1</text>
+<line x1="280" y1="40" x2="280" y2="240" class="ln"/><text x="272" y="236" text-anchor="end" class="sub">レール</text>
+<rect x="288" y="40" width="44" height="40" class="fillh"/><rect x="288" y="120" width="44" height="40" class="fillh"/>
+<line x1="348" y1="60" x2="348" y2="140" class="acc" marker-start="url(#v76a-ah)" marker-end="url(#v76a-ah)"/>
+<text x="356" y="106">40.8</text>
+<text x="340" y="180" class="sub">上を10.7上げた</text>
+<line x1="90" y1="170" x2="90" y2="240" class="dash"/>
+<line x1="310" y1="170" x2="310" y2="240" class="ln"/>
+<text x="110" y="272" text-anchor="middle">揺れの倍率 12.3倍</text>
+<text x="330" y="272" text-anchor="middle">揺れの倍率 9.3倍</text>
+<text x="220" y="304" text-anchor="middle" class="sub">単位 mm。倍率＝ブロックのすき間が手の板の</text>
+<text x="220" y="324" text-anchor="middle" class="sub">横ずれに出る倍率（いちばん下のとき）。模式図</text>
+</svg>
+</div>
+<p>困るのは強さではなく、間隔が狭いことによるこじりとがたでした（調べもの L1・K3）。管とレールの長さ、動く範囲を変えずに取れる最大が 40.8mm です。2個のブロックにかかる力は 26% 減ります。</p>
+<div class="note warn">目安の「手の重心までの距離の半分」（ハンドを横にしたとき 75〜100mm）には届きません。重心までの距離 150〜200mm も推定です。<span class="src">rail/報告.md #1、tawami76.py</span></div>
+<details class="ai"><summary>質問の候補</summary><ul>
+<li>40.8mm で月曜に組み、実機でハンドの先のがたを測ってから、レールを台に付けてブロックを管に付ける向き（間隔100mm以上取れるが上下の作り直し）にするか決める、という順番でよいか。</li>
+<li>C-MLG9 はミスミで型番が見つからず、販売終了の可能性がある。部室の先輩の在庫（-75・-235）を使ってよいか。</li>
+</ul></details>
+
+<h3>② ラックの背を受ける「ラック受け」を足した</h3>
+<div class="diagram">
+<svg viewBox="0 0 440 240" role="img" aria-labelledby="v76b-t">
+<title id="v76b-t">ラックの断面。前は角管の上に両面テープでラックを貼りねじ3本で留めていた。76版はテープを同じ厚さの印刷のラック受けに替え、両脇の壁でラックの底を挟む</title>
+<text x="110" y="24" text-anchor="middle">前の版</text>
+<text x="330" y="24" text-anchor="middle">76版</text>
+<rect x="20" y="150" width="180" height="40" class="fillh"/><text x="110" y="214" text-anchor="middle" class="sub">角管</text>
+<rect x="50" y="140" width="120" height="10" class="dash"/><text x="110" y="234" text-anchor="middle">テープ t1</text>
+<rect x="50" y="80" width="120" height="60" class="box"/><text x="110" y="116" text-anchor="middle">ラック</text>
+<rect x="240" y="150" width="180" height="40" class="fillh"/><text x="330" y="214" text-anchor="middle" class="sub">角管</text>
+<path d="M252 150V118H268V140H392V118H408V150Z" class="ln"/>
+<rect x="270" y="80" width="120" height="60" class="box"/><text x="330" y="116" text-anchor="middle">ラック</text>
+<text x="330" y="234" text-anchor="middle">ラック受け（印刷）</text>
+<text x="414" y="108" class="sub">壁</text>
+</svg>
+</div>
+<p>両面テープだけに頼らず、ラックの背を段差で受けます（調べもの L2）。下の端は手の板に立て、上の端は突き当てのナットの手前 0.2mm で止めて、上下の力を受けます。ねじ M3x6 ×3 は今のまま。前後のラックにも同じ物を付けました（全部で3個）。</p>
+
+<h3>③ モーター一式の取付を長穴にした</h3>
+<div class="diagram">
+<svg viewBox="0 0 440 250" role="img" aria-labelledby="v76c-t">
+<title id="v76c-t">モーター板の長穴。幅3.5mm、ラックに近づく向きに1.0mm、離れる向きに2.0mm動かせる</title>
+<defs><marker id="v76c-ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+<rect x="40" y="20" width="360" height="130" class="box"/><text x="50" y="42" class="sub">モーター板</text>
+<rect x="150" y="70" width="140" height="34" rx="17" class="ln"/>
+<circle cx="200" cy="87" r="10" class="dash"/><text x="200" y="132" text-anchor="middle" class="sub">前の丸穴</text>
+<line x1="218" y1="87" x2="282" y2="87" class="acc" marker-end="url(#v76c-ah)"/>
+<line x1="182" y1="87" x2="158" y2="87" class="acc" marker-end="url(#v76c-ah)"/>
+<text x="40" y="184">右へ：ラックに寄せる +1.0mm</text>
+<text x="40" y="210">左へ：離す −2.0mm</text>
+<text x="40" y="236">長穴の幅 3.5mm</text>
+</svg>
+</div>
+<p>ピニオンとラックの中心距離を、ゆるめて寄せて締めるだけで合わせられます（調べもの L2）。前はねじの頭がピニオンの裏にあり、ピニオンを外さないと回せなかったので、ねじの向きも逆にしました（上下は台車の板の後ろから、前後は台座板の下から）。</p>
+<p class="src">合わせ方の案：ねじをゆるめる → 紙1枚をかみ合いに挟んで寄せる → 締める → 紙を抜いて端から端まで手で回す。</p>
+
+<h3>月曜に開ける穴（アルミ板7枚）</h3>
+<figure class="fig-big"><a href="../img/arm/arm76_rail_plate_holes.png"><img src="../img/arm/arm76_rail_plate_holes.png" alt="月曜に加工する板7枚と印刷の当て板1枚の穴。太い実線が新しく開ける穴と長穴、細い実線が変わらない穴、灰色の点線がやめる前の穴"></a><figcaption>太い実線＝新しく開ける穴・長穴（番号つき）、細い実線＝変わらない穴、点線＝やめる前の穴。押すと大きく開きます。寸法の正は rail/out の DXF。</figcaption></figure>
+<div class="note warn">すでに穴を開けた板があれば作り直しです（台車の板の新しい穴は古い穴と 0.7mm しか離れない）。副板 t3 は2枚重ねてタップを立てます。先輩の決まりは「タップは t5 以上」なので、かかりは実物で確かめます。長穴と板の縁が出会う内角 R0 の6か所は、加工の方法で R1.1 以上にするか決めます。</div>
+
+<h3>④ 角パイプのたわみ（形は変えない）</h3>
+<div class="tablewrap"><table>
+<tr><th>管</th><th>いちばん長い腕</th><th>先端1kg</th><th>実の重さの目安</th></tr>
+<tr><td>上下 20角 t1.5</td><td>340.1mm</td><td>0.29mm</td><td>1.4kg で 0.41mm</td></tr>
+<tr><td>前後 20角 t2</td><td>264.9mm</td><td>0.11mm</td><td>2.52kg で 0.28mm</td></tr>
+</table></div>
+<p>どちらも 1mm 未満なので、太い管や三角板は足しません（式 δ=FL³/3EI、調べもの K2・K3）。先のずれは、管のたわみより①のブロックのすき間のほうが大きく出やすいです。<span class="src">rail/tawami76.py。E=68.9GPa は A6063 の値で仮</span> <span class="tag warn">未確認</span></p>
+<div class="note warn">ばねで重さを打ち消す案（調べもの L3 の定荷重ばね）は採りません。本人決定 11/18「ばねなし・電源断で落ちてよい」のとおり、落ちても壊れない受けだけにします。</div>
 
 <nav class="pager"><a href="tilt.html">← 傾き</a><a href="index.html">アームの入口</a><a href="side.html">横 →</a></nav>
 </body>

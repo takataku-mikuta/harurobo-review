@@ -10,7 +10,7 @@
 <body>
 <p class="crumb"><a href="../index.html">機体全体</a> ＞ <a href="index.html">アーム</a> ＞ 傾き</p>
 <h1>傾き</h1>
-<p class="updated">最終更新 2026-12-05　対象の版 out61k</p>
+<p class="updated">最終更新 2026-12-06　対象の版 out61k（12/6 の直しは <a href="#v76">5章</a>）</p>
 <p class="lead">手首を前に倒す所です。範囲は -90〜+10°。サーボ STS3215 の力を、歯車14Tから42Tへ伝えます（比3）。</p>
 
 <h2>1　傾きの全体</h2>
@@ -67,7 +67,7 @@
   <h3><span class="tag bad">怪しい</span>歯車の歯元の壁と寸法</h3>
   <dl>
     <dt>何が心配か</dt><dd>14T は、M2 の座ぐりと歯の谷の間の壁が 0.2〜0.6mm しかありません。L と DL の隙間 0.3mm（加工のずれに敏感と Codex が指摘）も未確認です。</dd>
-    <dt>いまの考え</dt><dd>CNC の前に歯元の壁を確かめます。</dd>
+    <dt>いまの考え</dt><dd>CNC の前に歯元の壁を確かめます。12/6 に転位にして、14T の穴の肉は 0.59 → 0.96mm になりました（<a href="#v76">5章</a>）。</dd>
     <dt>聞きたいこと</dt><dd>アルミ歯車の加工で、この薄さは外注に断られる心配がありますか。</dd>
   </dl>
 </div>
@@ -107,6 +107,37 @@
 <li>こうしたらいい：歯車・軸受・板の強度を150gで出し直す。トルク上限を停動の35%にして実機で試す。-90／0／+10 も取り直す。爪を60g軽くすると傾き軸で約0.12N·m減り、傾きの負担の8割はハンド自身の重さです。</li>
 </ul>
 </details>
+
+<h2 id="v76">5　12/6 の直し：歯車を転位にした</h2>
+<div class="diagram">
+<svg viewBox="0 0 440 340" role="img" aria-labelledby="v76t-t">
+<title id="v76t-t">サーボが止まるまで押したときの歯元の曲げ応力。今の14Tは269MPa、転位した14Tは197MPa、今の42Tは156MPa、転位した42Tは182MPa。A5052の降伏の目安は約195MPa、A7075は約503MPa</title>
+<text x="10" y="24" class="sub">止まるまで押したときの歯元の曲げ応力（MPa）</text>
+<text x="10" y="46" class="sub">点線の箱＝今、塗った箱＝直した後</text>
+<text x="122" y="91" text-anchor="end">今の14T 269</text><rect x="130" y="70" width="148" height="28" class="dash"/>
+<text x="122" y="135" text-anchor="end">直した14T 197</text><rect x="130" y="114" width="108" height="28" class="fillh"/>
+<text x="122" y="179" text-anchor="end">今の42T 156</text><rect x="130" y="158" width="86" height="28" class="dash"/>
+<text x="122" y="223" text-anchor="end">直した42T 182</text><rect x="130" y="202" width="100" height="28" class="fillh"/>
+<line x1="237" y1="60" x2="237" y2="250" class="ln"/><text x="237" y="272" text-anchor="middle" class="sub">A5052 降伏 約195</text>
+<line x1="407" y1="60" x2="407" y2="250" class="ln"/><text x="407" y="296" text-anchor="end" class="sub">A7075 降伏 約503</text>
+<text x="10" y="328" class="sub">材料の値は仮（原文未確認）</text>
+</svg>
+</div>
+<p>14T は歯数が少なく、42T の歯先が 14T の歯の根元の形の合わない所に 0.19mm 当たっていました（調べもの T1・T2）。中心距離を変えない転位（14T を +0.3、42T を −0.3）で当たりが消え、14T の応力は 27% 下がって、2枚の強さがほぼそろいました。</p>
+<div class="tablewrap"><table>
+<tr><th></th><th>14T（サーボ側）</th><th>42T（手首側）</th></tr>
+<tr><td>転位</td><td>+0.3</td><td>−0.3</td></tr>
+<tr><td>歯先の直径</td><td>20.0 → 20.75mm</td><td>55.0 → 54.25mm</td></tr>
+<tr><td>穴・中心距離 35.05・比3</td><td colspan="2">変わらない（サーボ・軸・板は1つも動かない）</td></tr>
+</table></div>
+<p><b>条件：</b>材料は 14T・42T とも A7075-T6 にしてグリスを塗る。A5052 だと止まるまで押したときに 14T が降伏の目安とほぼ同じで、歯面も足りない見込みです。<span class="src">R/76_アーム最強化_1206/tilt/報告.md、calc76t.json</span></p>
+<p><b>気をつけること：</b>2枚は対で使います。標準の 14T・42T と混ぜると回りません（先輩の失敗 F03）。DXF と部品に「x+0.3」「x−0.3」と書いて渡します。</p>
+<p>42T の軸はもう両持ち（左右の 688ZZ の間に 42T がある）なので、直していません。</p>
+<div class="note warn">部室の t5 の板が A7075 か A5052 かは見ていません。転位で 14T の歯の溝が少し狭くなるので、直径1mm の刃が届くかは削る前に確かめます。応力の値は、担当の歯形から数えた値（今 269MPa）と、親の式の値（194MPa）で差があり、まだ詰めていません。歯をサーボのホーンで片持ちにしている所は変えていないので、止まるまで押すとサーボの軸に横 358N かかります。トルク上限を下げて、ふだん以上を出さないのがいちばん効きます。</div>
+<details class="ai"><summary>質問の候補</summary><ul>
+<li>m1.25 の 14T をアルミ A7075 で削り、転位 +0.3 で使う。外注・部室の加工で無理は無いか。</li>
+<li>前の説明書の「停動で 14T 62MPa」は式の π の割り忘れで、正しくは 200MPa 前後だった。この大きさのアルミ歯車で、止まるまで押す場面を許してよいか。</li>
+</ul></details>
 
 <nav class="pager"><a href="roll.html">← ロール</a><a href="index.html">アームの入口</a><a href="updown.html">上下 →</a></nav>
 </body>

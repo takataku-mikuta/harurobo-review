@@ -10,7 +10,7 @@
 <body>
 <p class="crumb"><a href="../index.html">機体全体</a> ＞ <a href="index.html">アーム</a> ＞ ハンド（爪・枠・棒ホルダー）</p>
 <h1>ハンド（爪・枠・棒ホルダー）</h1>
-<p class="updated">最終更新 2026-12-05　対象の版 out61k</p>
+<p class="updated">最終更新 2026-12-06　対象の版 out61k（12/6 の直しは <a href="#v76">5章</a>）</p>
 <p class="lead">アームの先で、水の入った容器をつかむ部分です。上から読めば全体がつかめます。［AI案］の欄は質問の候補です。</p>
 
 
@@ -145,6 +145,42 @@
 
 
 </details>
+
+<h2 id="v76">5　12/6 の直し：ハンドの開閉（76版）</h2>
+<p>3つ直しました。どれも印刷部品と買う部品だけで、月曜のアルミ加工には関係しません。<span class="src">R/76_アーム最強化_1206/hand/報告.md</span></p>
+
+<h3>① ピニオンの下を軸受で受ける「橋」</h3>
+<figure class="fig-big"><img src="../img/arm/arm76_hand_section_x0.png" alt="ハンドの真ん中の断面。太い実線が76版で足した橋と平行ピン、灰色の破線が前からある部品"><figcaption>ハンドの真ん中の断面（閉じた形）。太い実線＝足した橋と平行ピン、破線＝前のまま。ピニオンの中心の穴に小さい軸受 MR63ZZ を入れ、橋に立てたピン直径3で受けます。</figcaption></figure>
+<p>片側の爪だけ物に当たると、左右のラックの力が打ち消さず、サーボの軸に横から約114N（止まるまで押したとき）かかります。サーボの軸と下の軸受の2点で受ける両持ちにしました（調べもの H1）。橋の足はサーボを留める今のねじ4本で一緒に締めるので、新しいねじ穴はありません。</p>
+
+<h3>② 爪の内側に TPU の皮</h3>
+<figure class="fig-big"><img src="../img/arm/arm76_hand_section_x14.png" alt="爪を通る断面。太い実線の「く」の字の板の内側に、薄い皮が1枚ずつ付いている"><figcaption>爪を通る断面（閉じた形）。「く」の字の内側に沿う細い帯が皮です。斜めの面は厚さ2、縦の面と下の尻尾は厚さ4。</figcaption></figure>
+<p>すべり止めに、交換できる TPU の皮を板1枚に1枚（全部で8枚）、丸頭ねじ2本ずつで留めます（調べもの H5）。形は「く」の字のままで、ボトルの向きをそろえる働きは残します。</p>
+<div class="note bad">皮の厚さの分、爪の面が片側 0.9mm 内側に来るので、今の開きの値ではサイコロとボトルに皮が食い込みます（アーム全体の検査 out76b）。開きの値を皮の分広げる直しを進めています。<span class="src">R/76_アーム最強化_1206/out76b/報告.md</span></div>
+
+<h3>③ 棒の案内を含油ブッシュに</h3>
+<div class="diagram">
+<svg viewBox="0 0 440 300" role="img" aria-labelledby="v76h-t">
+<title id="v76h-t">爪のてこ。棒に沿って滑る受けブロックは長さ18mm、つかむ力は棒から約59mm下にかかる。てこの力で棒がこじれ、印刷の穴では余分の力が約2.0倍、含油ブッシュで約0.66倍</title>
+<defs><marker id="v76h-ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+<line x1="10" y1="50" x2="430" y2="50" class="ln"/><text x="14" y="38" class="sub">棒 直径8</text>
+<rect x="120" y="36" width="90" height="28" class="fillh"/><text x="165" y="28" text-anchor="middle" class="sub">受けブロック 18mm</text>
+<path d="M165 64V190" class="ln"/>
+<line x1="250" y1="190" x2="175" y2="190" class="acc" marker-end="url(#v76h-ah)"/>
+<text x="258" y="196">つかむ力 F</text>
+<line x1="90" y1="50" x2="90" y2="190" class="dash"/><text x="82" y="126" text-anchor="end">59mm</text>
+<text x="10" y="232">こじれで要る余分の力</text>
+<text x="10" y="258">印刷の穴 約 2.0F → 含油ブッシュ 約 0.66F</text>
+<text x="10" y="286" class="sub">≒ 2×(59÷18)×摩擦係数×F。摩擦係数は仮</text>
+</svg>
+</div>
+<p>受けブロックの印刷の穴を、含油ブッシュ（内径8・外径10・長さ18）に替えました。先輩の NHK2026 の爪と同じ型です（調べもの H2）。摩擦係数は 0.3 と 0.1 の仮の値です。</p>
+
+<div class="note warn">まだ確かめていないこと：MR63ZZ が印刷の穴にちょうど入るか、TPU 厚さ2で水150g が滑らないか、ブッシュの穴とねじ穴の間の肉が 約1.65mm しかないこと（接着で止める）、サーボの軸と MR63ZZ の許容の力。握る力（今は止まるまでで約107N）は、サーボのトルク上限を下げて 10〜20N から試します（調べもの H4、形は変えない）。</div>
+<details class="ai"><summary>質問の候補</summary><ul>
+<li>TPU の皮はねじ2本で留めて交換できる形にした。両面テープで貼るのと比べて、どちらがよいか。</li>
+<li>ブッシュとねじ穴の間の肉が約1.65mm。印刷のブロックで割れないか。割れるなら、ねじを外へ寄せるか。</li>
+</ul></details>
 <nav class="pager"><a href="index.html">← アームの入口</a><a href="roll.html">ロール →</a></nav>
 </body>
 </html>
